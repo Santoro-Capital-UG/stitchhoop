@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';">
+  <title>StitchHoop — Zero-Upload Browser Embroidery Studio for iPad, Chromebook &amp; Desktop</title>
+  <meta name="description" content="Merge .PES, .DST &amp; .JEF embroidery files, add real satin lettering, run overlap-safe color sorting, basting box &amp; stitch density heatmap 100% locally in your browser.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio-main">Skip to embroidery canvas</a>
+
+  <!-- Top Navigation & Trust Bar -->
+  <header class="topbar" role="banner">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="17" r="11.5" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="16" cy="17" r="8.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          <rect x="13" y="2.2" width="6" height="3.2" rx="1.2" fill="currentColor"/>
+          <path d="M11.5 21.5L21 12M19.5 11.2L21.8 13.5" stroke="#E63946" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10.5 17.5C13 14 15.5 21 19 18.5" stroke="#00A8E8" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">StitchHoop</h1>
+        <p class="brand-sub">Browser Embroidery Studio</p>
+      </div>
+    </div>
+
+    <div class="trust-pill" title="Enforced by strict Content-Security-Policy (connect-src 'none'): zero files or telemetry ever leave your device.">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>100% Local · Zero Upload</span>
+    </div>
+
+    <div class="header-actions">
+      <span id="license-badge" class="plan-pill plan-free" aria-live="polite">Free Converter &amp; Viewer</span>
+      <button id="btn-theme" type="button" class="btn btn-ghost btn-icon" aria-label="Toggle light or dark theme" title="Toggle Light / Dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="btn-open-pro" type="button" class="btn btn-primary">Unlock Pro · $7 / $19</button>
+    </div>
+  </header>
+
+  <!-- Quick-Start 1-Click Demo Ribbon -->
+  <section class="demo-ribbon" aria-label="Quick start demo designs">
+    <div class="demo-ribbon-label">
+      <strong>Try instantly (1-Click):</strong>
+      <span class="muted">Real binary .PES, .DST &amp; .JEF files bundled offline</span>
+    </div>
+    <div class="demo-buttons" id="demo-buttons-container">
+      <button type="button" class="btn btn-demo" data-demo="botanical-heart">
+        <span class="fmt-tag fmt-pes">.PES</span> Botanical Heart
+      </button>
+      <button type="button" class="btn btn-demo" data-demo="varsity-star">
+        <span class="fmt-tag fmt-dst">.DST</span> Varsity Star
+      </button>
+      <button type="button" class="btn btn-demo" data-demo="laurel-wreath">
+        <span class="fmt-tag fmt-jef">.JEF</span> Laurel Wreath
+      </button>
+      <button type="button" class="btn btn-demo btn-demo-accent" id="btn-demo-combo">
+        ★ Wreath + Satin Monogram
+      </button>
+    </div>
+  </section>
+
+  <!-- Main 3-Column Studio Workspace -->
+  <main id="studio-main" class="studio-grid">
+    <!-- Left Column: Import & Layers -->
+    <aside class="panel panel-left" aria-label="Files and layers">
+      <section class="card">
+        <div class="card-head">
+          <h2>Import Embroidery Files</h2>
+          <label class="inline-check" title="Keep existing layers when importing new files">
+            <input type="checkbox" id="chk-merge-import" checked>
+            <span>Merge onto canvas</span>
+          </label>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop .PES, .DST or .JEF files here or click to browse">
+          <input id="file-input" type="file" accept=".pes,.pec,.dst,.jef" multiple hidden>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <strong>Drop .PES, .DST, or .JEF</strong>
+          <span class="muted">Works offline on iPad Files, Chromebook &amp; Desktop</span>
+        </div>
+      </section>
+
+      <section class="card layers-card">
+        <div class="card-head">
+          <h2>Layers <span id="layer-count-badge" class="count-chip">0</span></h2>
+          <button id="btn-clear-all" type="button" class="btn btn-xs btn-ghost">Clear</button>
+        </div>
+        <ul id="layers-list" class="layers-list" aria-label="Design layers"></ul>
+
+        <!-- Selected Layer Transform Inspector -->
+        <div id="layer-transform-box" class="transform-box" hidden>
+          <div class="transform-head">
+            <strong id="selected-layer-title">Selected Layer</strong>
+            <div class="btn-row">
+              <button id="btn-layer-center" type="button" class="btn btn-xs btn-secondary" title="Center in hoop">Center</button>
+              <button id="btn-layer-flipx" type="button" class="btn btn-xs btn-secondary" title="Flip horizontally">Flip H</button>
+              <button id="btn-layer-rot90" type="button" class="btn btn-xs btn-secondary" title="Rotate 90 degrees">90°</button>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>X Offset (mm)</span>
+              <input id="inp-layer-x" type="number" step="1" value="0">
+            </label>
+            <label class="field">
+              <span>Y Offset (mm)</span>
+              <input id="inp-layer-y" type="number" step="1" value="0">
+            </label>
+          </div>
+
+          <label class="field">
+            <div class="field-row">
+              <span>Rotation</span>
+              <output id="out-layer-rot">0°</output>
+            </div>
+            <input id="inp-layer-rot" type="range" min="-180" max="180" step="1" value="0">
+          </label>
+
+          <label class="field" id="safe-scale-field">
+            <div class="field-row">
+              <span>Safe Resize (±20% limit)</span>
+              <output id="out-layer-scale">100%</output>
+            </div>
+            <input id="inp-layer-scale" type="range" min="80" max="120" step="1" value="100">
+            <small class="field-hint">Clamped to 80–120% + auto micro-stitch filter (&lt;0.35 mm) to prevent needle breaks.</small>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Interactive 3D Hoop Canvas & Playback -->
+    <section class="stage-col" aria-label="Interactive embroidery canvas">
+      <div class="canvas-toolbar">
+        <div class="hoop-switcher" role="group" aria-label="Machine hoop size">
+          <button type="button" class="seg-btn" data-hoop="4x4">4×4"</button>
+          <button type="button" class="seg-btn active" data-hoop="5x7">5×7"</button>
+          <button type="button" class="seg-btn" data-hoop="6x10">6×10"</button>
+        </div>
+
+        <div class="view-toggles" role="group" aria-label="Canvas overlays">
+          <button id="btn-toggle-3d" type="button" class="chip-toggle active" aria-pressed="true">3D Thread</button>
+          <button id="btn-toggle-heatmap" type="button" class="chip-toggle" aria-pressed="false">Density Heatmap</button>
+          <button id="btn-toggle-jumps" type="button" class="chip-toggle active" aria-pressed="true">Jumps</button>
+        </div>
+
+        <div class="zoom-controls" role="group" aria-label="Zoom controls">
+          <button id="btn-zoom-out" type="button" class="btn btn-xs btn-ghost" aria-label="Zoom out">−</button>
+          <button id="btn-zoom-fit" type="button" class="btn btn-xs btn-ghost">Fit</button>
+          <button id="btn-zoom-in" type="button" class="btn btn-xs btn-ghost" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <!-- Status / Hoop Fit & Metrics Strip -->
+      <div class="metrics-strip" aria-live="polite">
+        <div class="metric-item"><span class="muted">Size</span> <strong id="stat-size">0.0 × 0.0 mm</strong></div>
+        <div class="metric-item"><span class="muted">Stitches</span> <strong id="stat-stitches">0</strong></div>
+        <div class="metric-item"><span class="muted">Colors</span> <strong id="stat-colors">0</strong></div>
+        <div class="metric-item"><span class="muted">Est. Time</span> <strong id="stat-time">0 min</strong></div>
+        <div id="stat-hoop-fit" class="status-badge badge-neutral">Empty Hoop</div>
+        <div id="stat-density-badge" class="status-badge badge-safe">Density: Safe</div>
+      </div>
+
+      <!-- Canvas Frame -->
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="stitch-canvas" aria-label="Interactive 3D embroidery hoop preview"></canvas>
+        <div id="canvas-empty-hint" class="canvas-empty-hint">
+          <p><strong>Tap a 1-Click Demo above</strong> or drop your <code>.PES</code>, <code>.DST</code>, or <code>.JEF</code> file to begin.</p>
+          <p class="muted">Drag layers directly inside the hoop · Pinch or scroll to zoom · Zero uploads</p>
+        </div>
+        <div id="heatmap-legend" class="heatmap-legend" hidden>
+          <span>Density:</span>
+          <span class="leg-chip leg-warn">Caution (≥2.0 st/mm²)</span>
+          <span class="leg-chip leg-danger">Needle-Break Risk (≥3.25 st/mm²)</span>
+        </div>
+      </div>
+
+      <!-- Live Stitch Playback Bar -->
+      <div class="playback-bar" aria-label="Live stitch simulator">
+        <button id="btn-play" type="button" class="btn btn-secondary btn-play" aria-label="Play stitch simulation">
+          <span id="play-icon">▶</span> <span id="play-label">Simulate</span>
+        </button>
+        <input id="playback-slider" type="range" min="0" max="100" value="100" aria-label="Stitch playback progress">
+        <div class="playback-meta">
+          <span id="playback-color-dot" class="swatch-dot"></span>
+          <span id="playback-counter">0 / 0</span>
+        </div>
+        <select id="playback-speed" aria-label="Playback speed" class="speed-select">
+          <option value="1">1×</option>
+          <option value="4" selected>4×</option>
+          <option value="12">12×</option>
+          <option value="30">30×</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Satin Fonts, Pro Tools, Colors & Export -->
+    <aside class="panel panel-right" aria-label="Embroidery tools and export">
+      <div class="tab-bar" role="tablist" aria-label="Inspector sections">
+        <button type="button" role="tab" id="tab-satin" class="tab-btn active" aria-selected="true" aria-controls="pane-satin">Satin Text</button>
+        <button type="button" role="tab" id="tab-tools" class="tab-btn" aria-selected="false" aria-controls="pane-tools">Pro Tools</button>
+        <button type="button" role="tab" id="tab-export" class="tab-btn" aria-selected="false" aria-controls="pane-export">Colors &amp; Export</button>
+      </div>
+
+      <!-- Tab 1: 5 Parametric Satin Fonts -->
+      <section id="pane-satin" class="tab-pane active" role="tabpanel" aria-labelledby="tab-satin">
+        <div class="card">
+          <div class="card-head">
+            <h2>Parametric Satin Lettering</h2>
+            <span class="pro-tag">PRO EXPORT</span>
+          </div>
+          <p class="muted small-copy">Real zigzag satin columns with underlay, pull compensation &amp; auto-split — not thin running lines.</p>
+
+          <label class="field">
+            <span>Name / Monogram Text</span>
+            <input id="satin-text-input" type="text" maxlength="28" value="SOPHIA" placeholder="e.g. SOPHIA or E &amp; M">
+          </label>
+
+          <label class="field">
+            <span>Satin Embroidery Font (5 Built-In)</span>
+            <select id="satin-font-select"></select>
+          </label>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <div class="field-row"><span>Height</span><output id="out-satin-height">18 mm</output></div>
+              <input id="satin-height" type="range" min="10" max="55" step="1" value="18">
+            </label>
+            <label class="field">
+              <div class="field-row"><span>Density</span><output id="out-satin-density">0.42 mm</output></div>
+              <input id="satin-density" type="range" min="0.34" max="0.56" step="0.02" value="0.42">
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <div class="field-row"><span>Pull Comp</span><output id="out-satin-pull">0.20 mm</output></div>
+              <input id="satin-pull" type="range" min="0" max="0.45" step="0.05" value="0.20">
+            </label>
+            <label class="field">
+              <div class="field-row"><span>Arc Curve</span><output id="out-satin-arc">Straight</output></div>
+              <input id="satin-arc" type="range" min="-120" max="120" step="10" value="0">
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Underlay</span>
+              <select id="satin-underlay">
+                <option value="auto" selected>Auto (Edge/Center)</option>
+                <option value="center">Center Run</option>
+                <option value="edge">Edge Walk</option>
+                <option value="none">None</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Thread Color</span>
+              <div class="color-picker-row">
+                <input id="satin-color" type="color" value="#1D3557">
+                <span id="satin-color-hex" class="mono-sm">#1D3557</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="quick-swatches" id="satin-swatches" aria-label="Quick thread swatches"></div>
+
+          <div class="btn-stack">
+            <button id="btn-add-satin" type="button" class="btn btn-primary">+ Add Satin Text Layer</button>
+            <button id="btn-update-satin" type="button" class="btn btn-secondary" hidden>Update Selected Satin Layer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Pro Deterministic Tools -->
+      <section id="pane-tools" class="tab-pane" role="tabpanel" aria-labelledby="tab-tools" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Overlap-Safe Color Sorter</h2>
+            <span class="pro-tag">PRO</span>
+          </div>
+          <p class="muted small-copy">Merges non-overlapping same-color blocks to eliminate needless thread swaps while strictly protecting overlapping upper layers via bounding-box DAG validation.</p>
+          <button id="btn-color-sort" type="button" class="btn btn-secondary btn-full">Run Overlap-Safe Color Sort</button>
+          <div id="color-sort-report" class="tool-report" hidden></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Jump-Stitch Trimmer</h2>
+            <span class="pro-tag">PRO</span>
+          </div>
+          <label class="field">
+            <div class="field-row"><span>Auto-Trim Jumps Longer Than</span><output id="out-trim-mm">3.0 mm</output></div>
+            <input id="inp-trim-mm" type="range" min="2" max="12" step="0.5" value="3">
+          </label>
+          <button id="btn-trim-jumps" type="button" class="btn btn-secondary btn-full">Insert Tie-Offs &amp; Jump Trims</button>
+          <div id="trim-report" class="tool-report" hidden></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>1-Click Basting Box</h2>
+            <span class="pro-tag">PRO</span>
+          </div>
+          <p class="muted small-copy">Adds an easy-to-remove 6 mm running basting perimeter as Color Stop #1 to secure floating towels or stabilizer.</p>
+          <label class="field">
+            <div class="field-row"><span>Margin Around Design</span><output id="out-basting-margin">6 mm</output></div>
+            <input id="inp-basting-margin" type="range" min="3" max="15" step="1" value="6">
+          </label>
+          <button id="btn-toggle-basting" type="button" class="btn btn-secondary btn-full">Add Basting Box</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Stitch Density Safety</h2>
+            <span class="free-tag">FREE</span>
+          </div>
+          <p id="density-detail-text" class="small-copy">Load a design to inspect needle-penetration density.</p>
+          <div class="density-stats-grid">
+            <div><span class="muted">Peak</span><strong id="dens-peak">0.0 st/mm²</strong></div>
+            <div><span class="muted">Caution</span><strong id="dens-warn">0 cells</strong></div>
+            <div><span class="muted">Danger</span><strong id="dens-danger">0 cells</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Color Sequence & Machine Export -->
+      <section id="pane-export" class="tab-pane" role="tabpanel" aria-labelledby="tab-export" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Color Sequence</h2>
+            <span id="stops-summary" class="muted small-copy">0 stops</span>
+          </div>
+          <ul id="color-stops-list" class="stops-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Printable Thread Chart</h2>
+            <span class="free-tag">FREE</span>
+          </div>
+          <p class="muted small-copy">Generates a clean printable PDF with hoop preview, Brother/Janome color codes, stitch counts &amp; checkboxes — 100% locally.</p>
+          <button id="btn-export-pdf" type="button" class="btn btn-secondary btn-full">Download PDF Thread Chart</button>
+        </div>
+
+        <div class="card export-card">
+          <div class="card-head">
+            <h2>Export Machine File</h2>
+            <span id="export-tier-pill" class="free-tag">FREE CONVERTER</span>
+          </div>
+          <p id="export-tier-note" class="muted small-copy">Single-file format conversion (.PES ↔ .DST ↔ .JEF) is 100% Free forever.</p>
+
+          <label class="field">
+            <span>Output File Name</span>
+            <input id="export-filename" type="text" value="stitchhoop-design" placeholder="design-name">
+          </label>
+
+          <div class="export-buttons">
+            <button type="button" class="btn btn-primary" data-export="PES">
+              <strong>.PES</strong>
+              <small>Brother / Baby Lock (v1)</small>
+            </button>
+            <button type="button" class="btn btn-primary" data-export="DST">
+              <strong>.DST</strong>
+              <small>Tajima / Multi-Needle</small>
+            </button>
+            <button type="button" class="btn btn-primary" data-export="JEF">
+              <strong>.JEF</strong>
+              <small>Janome / Elna</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Semantic Accessible Footer & SEO Guide Link -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Stickstudio for iPad, Chromebook, Mac &amp; PC</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./merge-pes-dst-jef-ipad-chromebook.html" class="footer-link">Guide: Merging .PES, .DST &amp; .JEF on iPad &amp; Chromebook</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Toast Status Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Accessible Pro Unlock Modal (<dialog closedby="any"> + Safari backdrop fallback) -->
+  <dialog id="pro-dialog" class="pro-dialog" closedby="any" aria-labelledby="pro-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="pro-tag">ANTI-SUBSCRIPTION LICENSE</span>
+          <h2 id="pro-dialog-title">Unlock StitchHoop Pro</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost btn-icon" aria-label="Close modal">✕</button>
+        </form>
+      </div>
+
+      <p class="muted">No monthly subscriptions. No cloud lock-in. Keep using 3D preview, hoop check, density heatmap, PDF thread chart &amp; pure format conversion free forever — or unlock Pro tools for editing:</p>
+
+      <ul class="pro-feature-list">
+        <li><strong>Multi-Design Merge</strong> — combine unlimited .PES, .DST &amp; .JEF files inside one hoop</li>
+        <li><strong>5 Parametric Satin Fonts</strong> — real zigzag satin names &amp; curved monograms with underlay</li>
+        <li><strong>Overlap-Safe Color Sort &amp; Jump Trimmer</strong> — save dozens of manual thread changes safely</li>
+        <li><strong>1-Click Basting Box &amp; Safe ±20% Resizer</strong> — with micro-stitch filter &amp; Brother v1 export</li>
+      </ul>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Weekend Pass</h3>
+          <div class="price-amount">$7 <span>/ 7 days</span></div>
+          <p class="muted small-copy">Ideal for a quick baby blanket, sweatshirt or holiday gift project.</p>
+          <a href="https://gumroad.com/l/stitchhoop-weekend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full btn-checkout-link" data-plan="weekend">Get Weekend Pass via Gumroad ($7)</a>
+        </div>
+        <div class="price-card price-card-featured">
+          <span class="popular-badge">BEST VALUE</span>
+          <h3>Lifetime Personal Pass</h3>
+          <div class="price-amount">$19 <span>once</span></div>
+          <p class="muted small-copy">Pay once, keep forever. Works offline on iPad, Chromebook, Mac &amp; PC.</p>
+          <a href="https://gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full btn-checkout-link" data-plan="lifetime">Get Lifetime Pass via Gumroad ($19)</a>
+        </div>
+      </div>
+
+      <div id="checkout-notice" class="checkout-notice" hidden></div>
+
+      <hr class="dialog-divider">
+
+      <div class="license-unlock-box">
+        <label class="field">
+          <span>Already have a license key? Verify 100% offline (Ed25519):</span>
+          <textarea id="license-key-input" rows="3" placeholder="Paste SHPRO-... license key here" spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <div class="btn-row-spread">
+          <button id="btn-verify-license" type="button" class="btn btn-primary">Verify &amp; Unlock Offline</button>
+          <button id="btn-remove-license" type="button" class="btn btn-ghost btn-xs" hidden>Remove Saved Key</button>
+        </div>
+        <p id="license-feedback" class="license-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
