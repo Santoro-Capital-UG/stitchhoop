@@ -34,8 +34,8 @@ import { LICENSE_PUBLIC_KEY_B64U, BUNDLED_SAMPLES } from './samples_bundle.js';
 // Commerce & Gumroad Merchant of Record Links ($7 Weekend / $19 Lifetime)
 // ============================================================================
 
-export const GUMROAD_WEEKEND_URL = 'https://gumroad.com/l/stitchhoop-weekend';
-export const GUMROAD_LIFETIME_URL = 'https://gumroad.com/l/stitchhoop-lifetime';
+export const GUMROAD_WEEKEND_URL = 'https://santorocapital.gumroad.com/l/stitchhoop-weekend';
+export const GUMROAD_LIFETIME_URL = 'https://santorocapital.gumroad.com/l/stitchhoop-lifetime';
 
 // ============================================================================
 // Application State

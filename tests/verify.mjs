@@ -426,6 +426,7 @@ await test('11. WebCrypto Ed25519 License Gate accepts valid keys & rejects tamp
 await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & No Private Key Leak', () => {
   const html = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');
   const seoHtml = fs.readFileSync(path.join(SITE_DIR, 'merge-pes-dst-jef-ipad-chromebook.html'), 'utf8');
+  const dstToPesHtml = fs.readFileSync(path.join(SITE_DIR, 'convert-dst-to-pes-online-free.html'), 'utf8');
   const css = fs.readFileSync(path.join(SITE_DIR, 'styles.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(SITE_DIR, 'app.js'), 'utf8');
   const coreJs = fs.readFileSync(path.join(SITE_DIR, 'core.js'), 'utf8');
@@ -433,32 +434,36 @@ await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & 
   const sitemap = fs.readFileSync(path.join(SITE_DIR, 'sitemap.xml'), 'utf8');
   const robots = fs.readFileSync(path.join(SITE_DIR, 'robots.txt'), 'utf8');
 
-  // Exact Zero-Upload CSP in both index.html and SEO landing page
+  // Exact Zero-Upload CSP in index.html and SEO landing pages
   const expectedCsp = `content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';"`;
   assert.ok(html.includes(expectedCsp), 'index.html missing exact Zero-Upload CSP');
   assert.ok(seoHtml.includes(expectedCsp), 'merge-pes-dst-jef-ipad-chromebook.html missing exact Zero-Upload CSP');
+  assert.ok(dstToPesHtml.includes(expectedCsp), 'convert-dst-to-pes-online-free.html missing exact Zero-Upload CSP');
 
   // Light/Dark system theme + accessible <dialog closedby="any">
   assert.ok(html.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in index.html');
   assert.ok(seoHtml.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in SEO page');
+  assert.ok(dstToPesHtml.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in DST-to-PES SEO page');
   assert.ok(css.includes('color-scheme: light dark;'), 'Missing CSS color-scheme: light dark');
   assert.ok(html.includes('<dialog') && html.includes('closedby="any"'), 'Missing accessible <dialog closedby="any">');
 
   // SEO & robots verification
   assert.ok(sitemap.includes('https://santoro-capital-ug.github.io/stitchhoop/'), 'sitemap missing canonical root URL');
   assert.ok(sitemap.includes('merge-pes-dst-jef-ipad-chromebook.html'), 'sitemap missing SEO subpage');
+  assert.ok(sitemap.includes('convert-dst-to-pes-online-free.html'), 'sitemap missing convert-dst-to-pes-online-free.html');
   assert.ok(robots.includes('Sitemap: https://santoro-capital-ug.github.io/stitchhoop/sitemap.xml'), 'robots.txt missing sitemap reference');
 
   // Gumroad links configured
   assert.ok(appJs.includes('GUMROAD_WEEKEND_URL'), 'app.js missing GUMROAD_WEEKEND_URL');
   assert.ok(appJs.includes('GUMROAD_LIFETIME_URL'), 'app.js missing GUMROAD_LIFETIME_URL');
-  assert.ok(html.includes('https://gumroad.com/l/stitchhoop-weekend'), 'index.html missing Gumroad weekend link');
-  assert.ok(html.includes('https://gumroad.com/l/stitchhoop-lifetime'), 'index.html missing Gumroad lifetime link');
+  assert.ok(html.includes('https://santorocapital.gumroad.com/l/stitchhoop-weekend'), 'index.html missing santorocapital Gumroad weekend link');
+  assert.ok(html.includes('https://santorocapital.gumroad.com/l/stitchhoop-lifetime'), 'index.html missing santorocapital Gumroad lifetime link');
 
   // Zero fetch(), Zero XMLHttpRequest, Zero WebSockets, Zero external CDNs in shipped site files
   const siteBundle = [
     ['index.html', html],
     ['merge-pes-dst-jef-ipad-chromebook.html', seoHtml],
+    ['convert-dst-to-pes-online-free.html', dstToPesHtml],
     ['styles.css', css],
     ['app.js', appJs],
     ['core.js', coreJs],
