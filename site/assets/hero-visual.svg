@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" fill="none" role="img" aria-label="StitchHoop Artisanal Embroidery Studio Ribbon">
+  <defs>
+    <!-- Linen weave pattern -->
+    <pattern id="linen-weave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4h8M4 0v8" stroke="#EDE8DE" stroke-width="0.6" opacity="0.6"/>
+    </pattern>
+
+    <!-- Wood Hoop Gradient -->
+    <linearGradient id="beechwood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5BE94"/>
+      <stop offset="50%" stop-color="#D4A373"/>
+      <stop offset="100%" stop-color="#B88350"/>
+    </linearGradient>
+
+    <!-- Brass Gradient -->
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5B869"/>
+      <stop offset="50%" stop-color="#C48422"/>
+      <stop offset="100%" stop-color="#875306"/>
+    </linearGradient>
+
+    <!-- Silk Thread Gradients -->
+    <linearGradient id="berry-thread" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9C3B63"/>
+      <stop offset="50%" stop-color="#7A2E4D"/>
+      <stop offset="100%" stop-color="#4B172E"/>
+    </linearGradient>
+
+    <linearGradient id="gold-thread" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5C35D"/>
+      <stop offset="50%" stop-color="#C48422"/>
+      <stop offset="100%" stop-color="#875306"/>
+    </linearGradient>
+
+    <linearGradient id="sage-thread" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4E9979"/>
+      <stop offset="50%" stop-color="#2F6F56"/>
+      <stop offset="100%" stop-color="#1B4937"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Linen Card -->
+  <rect width="280" height="64" rx="8" fill="#FCFBF7"/>
+  <rect width="280" height="64" rx="8" fill="url(#linen-weave)"/>
+  <rect x="2.5" y="2.5" width="275" height="59" rx="6" fill="none" stroke="#E6DFD5" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Left: Spool of Sage Silk Thread -->
+  <g transform="translate(14, 12)">
+    <!-- Bottom Rim -->
+    <ellipse cx="14" cy="34" rx="10" ry="3" fill="#C89D66"/>
+    <!-- Thread Body -->
+    <rect x="6" y="10" width="16" height="24" fill="url(#sage-thread)" rx="1.5"/>
+    <line x1="6" y1="14" x2="22" y2="14" stroke="#4E9979" stroke-width="0.8" opacity="0.7"/>
+    <line x1="6" y1="18" x2="22" y2="18" stroke="#1B4937" stroke-width="0.8" opacity="0.6"/>
+    <line x1="6" y1="22" x2="22" y2="22" stroke="#4E9979" stroke-width="0.8" opacity="0.7"/>
+    <line x1="6" y1="26" x2="22" y2="26" stroke="#1B4937" stroke-width="0.8" opacity="0.6"/>
+    <!-- Top Rim -->
+    <ellipse cx="14" cy="10" rx="10" ry="3" fill="#DEB887"/>
+    <circle cx="14" cy="10" r="2.2" fill="#7A5328"/>
+    <!-- Loose thread winding right -->
+    <path d="M22 28 C34 32, 42 44, 58 40" fill="none" stroke="#2F6F56" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center-Left: Stitched Botanical Leaf Motif -->
+  <g transform="translate(68, 30)">
+    <path d="M0 10 C6 2, 14 -2, 24 -2" fill="none" stroke="#2F6F56" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="8" cy="4" rx="3.5" ry="1.8" transform="rotate(-30 8 4)" fill="#3D8569"/>
+    <ellipse cx="16" cy="0" rx="3.5" ry="1.8" transform="rotate(25 16 0)" fill="#4E9979"/>
+    <circle cx="24" cy="-2" r="1.6" fill="#C48422"/>
+  </g>
+
+  <!-- Center: Wooden Embroidery Hoop with True 'S' Monogram -->
+  <g transform="translate(138, 32)">
+    <!-- Wooden Outer Hoop -->
+    <circle cx="0" cy="0" r="23" fill="none" stroke="url(#beechwood)" stroke-width="3.5"/>
+    <!-- Inner Hoop Line -->
+    <circle cx="0" cy="0" r="20.5" fill="none" stroke="#B88350" stroke-width="0.8"/>
+    <!-- Fabric Stabilizer -->
+    <circle cx="0" cy="0" r="19.5" fill="#F5F2EA"/>
+    <!-- Basting stitch circle -->
+    <circle cx="0" cy="0" r="17" fill="none" stroke="#E2DAD0" stroke-width="0.7" stroke-dasharray="2 2"/>
+
+    <!-- Tension Screw Hardware Top -->
+    <rect x="-4" y="-27" width="8" height="4" rx="1" fill="url(#brass)"/>
+    <line x1="-6" y1="-25" x2="6" y2="-25" stroke="#6A4108" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- True 'S' Embroidered Stitch in Rich Berry Plum -->
+    <path d="M5.5 -7 C5.5 -11, -5.5 -11, -5.5 -4.5 C-5.5 1.5, 5.5 1.5, 5.5 7.5 C5.5 14, -5.5 14, -5.5 9" 
+          fill="none" stroke="#7A2E4D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Diagonal Needle -->
+    <line x1="-9" y1="10" x2="9" y2="-9" stroke="#2B2529" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.6 2"/>
+    <!-- Gold French Knot Accent -->
+    <circle cx="5.5" cy="-7" r="1.3" fill="#C48422"/>
+    <circle cx="-5.5" cy="9" r="1.3" fill="#C48422"/>
+  </g>
+
+  <!-- Center-Right: Flowing Thread toward Right Spool -->
+  <g transform="translate(164, 32)">
+    <path d="M0 6 C12 12, 22 2, 34 8 C44 14, 52 8, 64 6" fill="none" stroke="#7A2E4D" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right: Spool of Berry-Plum Thread & Gold Needle -->
+  <g transform="translate(236, 12)">
+    <!-- Bottom Rim -->
+    <ellipse cx="14" cy="34" rx="10" ry="3" fill="#C89D66"/>
+    <!-- Thread Body -->
+    <rect x="6" y="10" width="16" height="24" fill="url(#berry-thread)" rx="1.5"/>
+    <line x1="6" y1="14" x2="22" y2="14" stroke="#9C3B63" stroke-width="0.8" opacity="0.7"/>
+    <line x1="6" y1="18" x2="22" y2="18" stroke="#4B172E" stroke-width="0.8" opacity="0.6"/>
+    <line x1="6" y1="22" x2="22" y2="22" stroke="#9C3B63" stroke-width="0.8" opacity="0.7"/>
+    <line x1="6" y1="26" x2="22" y2="26" stroke="#4B172E" stroke-width="0.8" opacity="0.6"/>
+    <!-- Top Rim -->
+    <ellipse cx="14" cy="10" rx="10" ry="3" fill="#DEB887"/>
+    <circle cx="14" cy="10" r="2.2" fill="#7A5328"/>
+
+    <!-- Threaded Golden Needle -->
+    <g transform="translate(2, -4) rotate(22)">
+      <line x1="0" y1="0" x2="0" y2="28" stroke="#E2E7ED" stroke-width="0.8" stroke-linecap="round"/>
+      <ellipse cx="0" cy="3" rx="0.5" ry="1.5" fill="#2B2529"/>
+      <path d="M-3 2 Q0 3 2 5" fill="none" stroke="#C48422" stroke-width="0.9"/>
+    </g>
+  </g>
+</svg>

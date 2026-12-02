@@ -2046,8 +2046,8 @@ export function addBastingBox(design, options = {}) {
 export function analyzeDensityHeatmap(design, options = {}) {
   const {
     cellSizeMm = 2.0,
-    warnDensity = 2.0,   // >= 8 needle penetrations in a 2x2mm cell
-    dangerDensity = 3.25, // >= 13 needle penetrations in a 2x2mm cell (needle-break/birdnest zone!)
+    warnDensity = 3.6,   // Safe up to 3.6 st/mm² for standard 40wt embroidery thread
+    dangerDensity = 4.5, // >= 18 needle penetrations in 2x2mm (needle-break / birdnest zone)
   } = options;
 
   const cellUnits = cellSizeMm * 10;

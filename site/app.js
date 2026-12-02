@@ -47,7 +47,7 @@ const STORAGE_THEME_KEY = 'stitchhoop_theme_v1';
 const state = {
   layers: [],            // Array of { id, name, kind: 'design'|'satin_text', format, design, x, y, rotationDeg, scale, flipX, visible, satinParams? }
   selectedLayerId: null,
-  hoopId: '5x7',
+  hoopId: '4x4',
   show3D: true,
   showHeatmap: false,
   showJumps: true,
@@ -194,14 +194,11 @@ function showToast(msg, duration = 3000) {
 
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_THEME_KEY);
-  if (saved === 'light' || saved === 'dark') {
-    document.documentElement.dataset.theme = saved;
-  }
+  const theme = saved === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
   $('#btn-theme').addEventListener('click', () => {
-    const cur = document.documentElement.dataset.theme;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDarkNow = cur ? cur === 'dark' : prefersDark;
-    const next = isDarkNow ? 'light' : 'dark';
+    const cur = document.documentElement.dataset.theme || 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     localStorage.setItem(STORAGE_THEME_KEY, next);
     renderCanvas();
@@ -392,7 +389,9 @@ function loadBundledSample(sampleId, options = {}) {
     x: options.x,
     y: options.y,
   });
-  showToast(`Loaded ${sample.title} (${sample.badge} · ${sample.byteLength.toLocaleString()} bytes)`);
+  if (!options.silent) {
+    showToast(`Loaded ${sample.title} (${sample.badge} · 4×4" ready)`);
+  }
 }
 
 function loadWreathComboShowcase() {
@@ -486,7 +485,10 @@ function syncUI() {
   const density = state.compiledDensity;
   const hoop = HOOPS[state.hoopId];
 
-  el.canvasEmpty.hidden = state.layers.length > 0;
+  const hasLayers = state.layers.length > 0;
+  el.canvasEmpty.hidden = hasLayers;
+  el.canvasEmpty.style.display = hasLayers ? 'none' : 'flex';
+  el.canvasEmpty.style.pointerEvents = hasLayers ? 'none' : 'auto';
   el.heatmapLegend.hidden = !state.showHeatmap;
   el.layerCountBadge.textContent = String(state.layers.length);
 
@@ -512,7 +514,7 @@ function syncUI() {
   // Density badge & panel
   if (density && stats) {
     const cls = density.riskLevel === 'danger' ? 'badge-danger' : (density.riskLevel === 'caution' ? 'badge-warn' : 'badge-safe');
-    const lbl = density.riskLevel === 'danger' ? 'Density: High Risk!' : (density.riskLevel === 'caution' ? 'Density: Caution' : 'Density: Safe');
+    const lbl = density.riskLevel === 'danger' ? 'Density: High Risk!' : (density.riskLevel === 'caution' ? 'Density: Caution' : 'Density: Safe ✓');
     el.statDensityBadge.textContent = lbl;
     el.statDensityBadge.className = `status-badge ${cls}`;
     el.densityDetailText.textContent = density.summary;
@@ -770,11 +772,10 @@ function renderCanvas() {
   const H = state.canvasHeight;
   ctx.clearRect(0, 0, W, H);
 
-  const isDark = document.documentElement.dataset.theme === 'dark' ||
-    (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const isDark = document.documentElement.dataset.theme === 'dark';
 
-  // Subtle studio grid backdrop
-  ctx.fillStyle = isDark ? '#10151e' : '#e8e3d9';
+  // Subtle studio grid backdrop (Warm Ivory Linen in Light, Deep Needle Noir in Dark)
+  ctx.fillStyle = isDark ? '#141113' : '#F5F2EA';
   ctx.fillRect(0, 0, W, H);
 
   const hoop = HOOPS[state.hoopId];
@@ -785,28 +786,28 @@ function renderCanvas() {
   const hoopPxW = hx1 - hx0;
   const hoopPxH = hy1 - hy0;
 
-  // Outer physical embroidery hoop plastic bezel
+  // Outer physical embroidery hoop natural beechwood bezel
   const bezel = Math.max(10, Math.min(22, 42 * state.zoom));
   ctx.save();
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+  ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(60, 40, 30, 0.16)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 6;
-  ctx.fillStyle = isDark ? '#242f40' : '#d5cfc2';
+  ctx.fillStyle = isDark ? '#2D2227' : '#D4A373';
   drawRoundedRect(hx0 - bezel, hy0 - bezel, hoopPxW + bezel * 2, hoopPxH + bezel * 2, Math.max(16, bezel * 1.4));
   ctx.fill();
   ctx.restore();
 
-  // Inner fabric surface (linen/cotton look)
+  // Inner fabric surface (Natural Unbleached Cotton Muslin look)
   ctx.save();
   drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, Math.max(8, bezel * 0.65));
-  ctx.fillStyle = isDark ? '#1a2230' : '#fbfaf7';
+  ctx.fillStyle = isDark ? '#1B1618' : '#FCFBF7';
   ctx.fill();
   ctx.clip();
 
   // Subtle 10mm fabric grid inside hoop
   const gridStepPx = 100 * state.zoom;
   if (gridStepPx >= 10) {
-    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(29,53,87,0.055)';
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(122, 46, 77, 0.065)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = -hwUnits; x <= hwUnits; x += 100) {
@@ -824,7 +825,7 @@ function renderCanvas() {
 
   // Center crosshairs
   const [cx, cy] = worldToScreen(0, 0);
-  ctx.strokeStyle = isDark ? 'rgba(92,158,255,0.22)' : 'rgba(29,53,87,0.16)';
+  ctx.strokeStyle = isDark ? 'rgba(217, 101, 142, 0.26)' : 'rgba(122, 46, 77, 0.22)';
   ctx.setLineDash([5, 5]);
   ctx.beginPath();
   ctx.moveTo(hx0, cy); ctx.lineTo(hx1, cy);
@@ -835,15 +836,22 @@ function renderCanvas() {
 
   // Safe stitch perimeter border (turns red if design exceeds hoop)
   const exceeds = state.compiledStats && !state.compiledStats.fitsHoops[state.hoopId];
-  ctx.strokeStyle = exceeds ? '#e63946' : (isDark ? '#4a5d7c' : '#9aa3b2');
+  ctx.strokeStyle = exceeds ? '#A82333' : (isDark ? '#5A464F' : '#B88350');
   ctx.lineWidth = exceeds ? 2.4 : 1.5;
   drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, Math.max(8, bezel * 0.65));
   ctx.stroke();
 
   // Hoop label badge
-  ctx.fillStyle = isDark ? '#9aa7bc' : '#5b6575';
+  ctx.fillStyle = isDark ? '#A89FA5' : '#6A5E66';
   ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`${hoop.label} — ${hoop.machines}`, hx0 + 4, hy0 - bezel - 6);
+  if (W < 460) {
+    ctx.textAlign = 'center';
+    ctx.fillText(`${hoop.shortLabel} · Brother / Skitch / Janome`, cx, Math.max(14, hy0 - bezel - 6));
+    ctx.textAlign = 'left';
+  } else {
+    ctx.textAlign = 'left';
+    ctx.fillText(`${hoop.label} — ${hoop.machines}`, hx0 + 4, hy0 - bezel - 6);
+  }
 
   // Render Compiled Stitches up to playbackIndex
   const design = state.compiledDesign;
@@ -1001,15 +1009,21 @@ function renderCanvas() {
       const [bx0, by0] = worldToScreen(b.minX, b.minY);
       const [bx1, by1] = worldToScreen(b.maxX, b.maxY);
       ctx.save();
-      ctx.strokeStyle = '#00a8e8';
+      const selColor = isDark ? '#E2739C' : '#7A2E4D';
+      ctx.strokeStyle = selColor;
       ctx.lineWidth = 1.6;
-      ctx.setLineDash([6, 4]);
+      ctx.setLineDash([5, 4]);
       ctx.strokeRect(bx0 - 4, by0 - 4, (bx1 - bx0) + 8, (by1 - by0) + 8);
       ctx.setLineDash([]);
-      // Corner grab squares
-      ctx.fillStyle = '#00a8e8';
+      // Corner grab handles with white fill and berry ring
       for (const [cxp, cyp] of [[bx0 - 4, by0 - 4], [bx1 + 4, by0 - 4], [bx0 - 4, by1 + 4], [bx1 + 4, by1 + 4]]) {
-        ctx.fillRect(cxp - 3.5, cyp - 3.5, 7, 7);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cxp, cyp, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = selColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -1225,7 +1239,8 @@ function initSatinControls() {
   SATIN_FONTS.forEach((f) => {
     const opt = document.createElement('option');
     opt.value = f.id;
-    opt.textContent = `${f.name} — ${f.style}`;
+    opt.textContent = f.name;
+    opt.title = f.style;
     el.satinFontSelect.appendChild(opt);
   });
 
@@ -1552,7 +1567,7 @@ function initApp() {
       const bytes = writeEmbroidery(state.compiledDesign, fmt);
       const base = (el.exportFilename.value.trim() || 'stitchhoop-design').replace(/[^a-z0-9_-]+/gi, '-');
       downloadBytes(bytes, `${base}.${fmt.toLowerCase()}`, 'application/octet-stream');
-      showToast(`Exported ${base}.${fmt.toLowerCase()} (${bytes.length.toLocaleString()} bytes) locally!`);
+      showToast(`Exported ${base}.${fmt.toLowerCase()} locally!`);
     });
   });
 
@@ -1561,10 +1576,12 @@ function initApp() {
   ro.observe(el.canvasWrap);
   resizeCanvas();
 
-  // Restore license & boot with Wreath + Satin Demo or Botanical Heart?
-  // Boot cleanly with Botanical Heart (.PES) ready to inspect so users see 3D stitches immediately!
+  // Ensure 4x4" is synchronously active from frame 0
+  setHoop('4x4', false);
+
+  // Restore license & boot cleanly with Botanical Heart (.PES) silently without obscuring toast
   restoreSavedLicense().then(() => {
-    loadBundledSample('botanical-heart', { forceMerge: false });
+    loadBundledSample('botanical-heart', { forceMerge: false, silent: true });
   });
 }
 

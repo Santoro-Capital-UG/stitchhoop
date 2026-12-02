@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -43,14 +43,14 @@
             "price": "7.00",
             "priceCurrency": "USD",
             "url": "https://santorocapital.gumroad.com/l/stitchhoop-weekend",
-            "description": "Weekend Pass: Full multi-file merge, satin lettering, overlap-safe color sort, and basting box for 72 hours"
+            "description": "Weekend Pass: Full multi-file merge, satin lettering, overlap-safe color sort, and basting box for 7 days"
           },
           {
             "@type": "Offer",
             "price": "19.00",
             "priceCurrency": "USD",
             "url": "https://santorocapital.gumroad.com/l/stitchhoop-lifetime",
-            "description": "Lifetime License: Permanent offline Ed25519 access with all Pro tools and future updates"
+            "description": "Lifetime License: Permanent offline access with all Pro tools and future updates"
           }
         ],
         "featureList": [
@@ -113,17 +113,26 @@
   <header class="topbar" role="banner">
     <div class="brand-group">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="17" r="11.5" stroke="currentColor" stroke-width="2.4"/>
-          <circle cx="16" cy="17" r="8.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-          <rect x="13" y="2.2" width="6" height="3.2" rx="1.2" fill="currentColor"/>
-          <path d="M11.5 21.5L21 12M19.5 11.2L21.8 13.5" stroke="#E63946" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M10.5 17.5C13 14 15.5 21 19 18.5" stroke="#00A8E8" stroke-width="1.7" stroke-linecap="round"/>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-label="StitchHoop Logo">
+          <!-- Wooden Outer Hoop Frame -->
+          <circle cx="20" cy="20" r="16" stroke="#D4A373" stroke-width="2.5" />
+          <!-- Tension Screw Hardware at Top -->
+          <rect x="17.5" y="1" width="5" height="3.5" rx="1" fill="#C48422" />
+          <line x1="16" y1="2.75" x2="24" y2="2.75" stroke="#9A6517" stroke-width="1.2" stroke-linecap="round" />
+          <!-- Inner Fabric Fill -->
+          <circle cx="20" cy="20" r="14.5" fill="#F5F2EA" />
+          <!-- Crossed Thread Loop 'S' in Rich Berry Plum -->
+          <path d="M25 14.5 C25 11.5, 15.5 11.5, 15.5 15.5 C15.5 19.5, 25 19.5, 25 24 C25 28, 15 28, 15 24.5" 
+                stroke="#7A2E4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Needle with Spool Thread Eyelet -->
+          <line x1="12" y1="28" x2="28" y2="12" stroke="#2B2529" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.5 2.5" />
+          <!-- Gold Sparkle Knot -->
+          <circle cx="20" cy="19.5" r="1.5" fill="#C48422" />
         </svg>
       </div>
       <div>
         <h1 class="brand-title">StitchHoop</h1>
-        <p class="brand-sub">Browser Embroidery Studio</p>
+        <p class="brand-sub">Browser Embroidery Studio for iPad &amp; Chromebook</p>
       </div>
     </div>
 
@@ -132,7 +141,7 @@
         <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span>100% Local · Zero Upload</span>
+      <span>100% On-Device · Zero Upload</span>
     </div>
 
     <div class="header-actions">
@@ -147,24 +156,35 @@
     </div>
   </header>
 
+  <!-- Atelier Editorial Hero Strip -->
+  <section class="atelier-hero" aria-label="Studio Overview">
+    <div class="hero-content">
+      <h2 class="hero-headline">Combine Designs, Add Raised Satin Monograms &amp; Convert <span class="accent-word">.PES / .DST / .JEF</span> on iPad</h2>
+      <p class="hero-sub">No $1,000 Windows software. 100% on-device machine embroidery studio for Brother, Skitch &amp; Janome makers.</p>
+    </div>
+    <div class="hero-artwork" aria-hidden="true">
+      <img src="./assets/hero-visual.svg" alt="StitchHoop Artisanal Embroidery Studio Artwork" width="280" height="64" loading="eager">
+    </div>
+  </section>
+
   <!-- Quick-Start 1-Click Demo Ribbon -->
   <section class="demo-ribbon" aria-label="Quick start demo designs">
     <div class="demo-ribbon-label">
-      <strong>Try instantly (1-Click):</strong>
-      <span class="muted">Real binary .PES, .DST &amp; .JEF files bundled offline</span>
+      <strong>🧵 1-Click Samples:</strong>
+      <span class="muted">Try a Sample Design:</span>
     </div>
     <div class="demo-buttons" id="demo-buttons-container">
       <button type="button" class="btn btn-demo" data-demo="botanical-heart">
-        <span class="fmt-tag fmt-pes">.PES</span> Botanical Heart
+        <span class="fmt-tag fmt-pes">.PES</span> 🧵 Botanical Heart
       </button>
       <button type="button" class="btn btn-demo" data-demo="varsity-star">
-        <span class="fmt-tag fmt-dst">.DST</span> Varsity Star
+        <span class="fmt-tag fmt-dst">.DST</span> ⭐ Varsity Star
       </button>
       <button type="button" class="btn btn-demo" data-demo="laurel-wreath">
-        <span class="fmt-tag fmt-jef">.JEF</span> Laurel Wreath
+        <span class="fmt-tag fmt-jef">.JEF</span> 🌿 Laurel Wreath
       </button>
       <button type="button" class="btn btn-demo btn-demo-accent" id="btn-demo-combo">
-        ★ Wreath + Satin Monogram
+        ✨ Wreath + Satin Monogram
       </button>
     </div>
   </section>
@@ -236,7 +256,7 @@
               <output id="out-layer-scale">100%</output>
             </div>
             <input id="inp-layer-scale" type="range" min="80" max="120" step="1" value="100">
-            <small class="field-hint">Clamped to 80–120% + auto micro-stitch filter (&lt;0.35 mm) to prevent needle breaks.</small>
+            <small class="field-hint">Safe 80–120% resize + auto micro-stitch removal (&lt;0.35 mm) to prevent needle breaks.</small>
           </label>
         </div>
       </section>
@@ -246,8 +266,8 @@
     <section class="stage-col" aria-label="Interactive embroidery canvas">
       <div class="canvas-toolbar">
         <div class="hoop-switcher" role="group" aria-label="Machine hoop size">
-          <button type="button" class="seg-btn" data-hoop="4x4">4×4"</button>
-          <button type="button" class="seg-btn active" data-hoop="5x7">5×7"</button>
+          <button type="button" class="seg-btn active" data-hoop="4x4">4×4"</button>
+          <button type="button" class="seg-btn" data-hoop="5x7">5×7"</button>
           <button type="button" class="seg-btn" data-hoop="6x10">6×10"</button>
         </div>
 
@@ -277,14 +297,14 @@
       <!-- Canvas Frame -->
       <div class="canvas-wrap" id="canvas-wrap">
         <canvas id="stitch-canvas" aria-label="Interactive 3D embroidery hoop preview"></canvas>
-        <div id="canvas-empty-hint" class="canvas-empty-hint">
+        <div id="canvas-empty-hint" class="canvas-empty-hint" hidden>
           <p><strong>Tap a 1-Click Demo above</strong> or drop your <code>.PES</code>, <code>.DST</code>, or <code>.JEF</code> file to begin.</p>
           <p class="muted">Drag layers directly inside the hoop · Pinch or scroll to zoom · Zero uploads</p>
         </div>
         <div id="heatmap-legend" class="heatmap-legend" hidden>
           <span>Density:</span>
-          <span class="leg-chip leg-warn">Caution (≥2.0 st/mm²)</span>
-          <span class="leg-chip leg-danger">Needle-Break Risk (≥3.25 st/mm²)</span>
+          <span class="leg-chip leg-warn">Caution (&ge;3.6 st/mm&sup2;)</span>
+          <span class="leg-chip leg-danger">Needle-Break Risk (&ge;4.5 st/mm&sup2;)</span>
         </div>
       </div>
 
@@ -319,7 +339,7 @@
       <section id="pane-satin" class="tab-pane active" role="tabpanel" aria-labelledby="tab-satin">
         <div class="card">
           <div class="card-head">
-            <h2>Parametric Satin Lettering</h2>
+            <h2>Raised Satin Lettering</h2>
             <span class="pro-tag">PRO EXPORT</span>
           </div>
           <p class="muted small-copy">Real zigzag satin columns with underlay, pull compensation &amp; auto-split — not thin running lines.</p>
@@ -360,7 +380,7 @@
             <label class="field">
               <span>Underlay</span>
               <select id="satin-underlay">
-                <option value="auto" selected>Auto (Edge/Center)</option>
+                <option value="auto" selected>Auto Underlay</option>
                 <option value="center">Center Run</option>
                 <option value="edge">Edge Walk</option>
                 <option value="none">None</option>
@@ -391,7 +411,7 @@
             <h2>Overlap-Safe Color Sorter</h2>
             <span class="pro-tag">PRO</span>
           </div>
-          <p class="muted small-copy">Merges non-overlapping same-color blocks to eliminate needless thread swaps while strictly protecting overlapping upper layers via bounding-box DAG validation.</p>
+          <p class="muted small-copy">Merges non-overlapping same-color blocks to eliminate needless thread swaps with overlap protection so top details never get stitched over.</p>
           <button id="btn-color-sort" type="button" class="btn btn-secondary btn-full">Run Overlap-Safe Color Sort</button>
           <div id="color-sort-report" class="tool-report" hidden></div>
         </div>
@@ -486,10 +506,129 @@
     </aside>
   </main>
 
+  <!-- Studio Compatibility, Pricing Comparison & Maker FAQ -->
+  <section class="studio-info-section" aria-label="Studio Compatibility and Plans">
+    <div class="info-container">
+      
+      <!-- Supported Machines & Formats -->
+      <div class="compatibility-band">
+        <h3 class="info-title">Supported Embroidery Machines &amp; Formats</h3>
+        <p class="info-sub">Export machine-ready files directly to your USB stick or Brother Artspira on iPad, Chromebook, Mac &amp; PC.</p>
+        <div class="machine-grid">
+          <div class="machine-card">
+            <span class="machine-tag tag-pes">.PES / .PEC</span>
+            <strong>Brother &amp; Baby Lock</strong>
+            <p>PE535, SE600, SE700, PE800, PE900, SE1900, Skitch PP1, Verona, Accord</p>
+          </div>
+          <div class="machine-card">
+            <span class="machine-tag tag-dst">.DST</span>
+            <strong>Tajima &amp; Commercial</strong>
+            <p>Universal commercial embroidery format. All industrial multi-needle machines.</p>
+          </div>
+          <div class="machine-card">
+            <span class="machine-tag tag-jef">.JEF</span>
+            <strong>Janome &amp; Elna</strong>
+            <p>Memory Craft 400E, 500E, 550E, Skyline S9, Atelier 9, eXpressive 830</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Free vs Pro Transparent Plan Comparison -->
+      <div class="plans-comparison">
+        <h3 class="info-title">Free Forever or Pro Power &mdash; Transparent Pricing</h3>
+        <p class="info-sub">No subscriptions. No account. Zero cloud uploads.</p>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-header">
+              <h4>Free Forever</h4>
+              <div class="plan-price">$0</div>
+              <span class="plan-period">No account required</span>
+            </div>
+            <ul class="plan-features">
+              <li>✓ Lossless format conversion (.PES ⇄ .DST ⇄ .JEF)</li>
+              <li>✓ Interactive 3D thread rendering &amp; stitch simulator</li>
+              <li>✓ Needle-break density heatmap &amp; pinhole warning</li>
+              <li>✓ Brother 4×4", 5×7" &amp; 6×10" hoop boundary checks</li>
+              <li>✓ Zero-dependency printable PDF thread chart</li>
+              <li>✓ Unlimited single-file exports</li>
+            </ul>
+            <div class="plan-footer">
+              <span class="btn btn-secondary btn-full btn-disabled">Current Free Studio</span>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-header">
+              <h4>Weekend Pass</h4>
+              <div class="plan-price">$7</div>
+              <span class="plan-period">7 days of full editing</span>
+            </div>
+            <ul class="plan-features">
+              <li>✓ Everything in Free, plus:</li>
+              <li>✓ <strong>Multi-Design Canvas Merge</strong> (combine unlimited files)</li>
+              <li>✓ <strong>5 Raised Satin Fonts</strong> with curved arc monograms</li>
+              <li>✓ <strong>Overlap-Safe Color Sorter</strong> (saves thread swaps)</li>
+              <li>✓ <strong>1-Click Basting Box</strong> to secure floating fabric</li>
+              <li>✓ <strong>Safe ±20% Resizer</strong> with micro-stitch filter</li>
+            </ul>
+            <div class="plan-footer">
+              <a href="https://santorocapital.gumroad.com/l/stitchhoop-weekend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full">Get Weekend Pass ($7)</a>
+            </div>
+          </div>
+
+          <div class="plan-card plan-card-highlight">
+            <span class="highlight-tag">BEST VALUE</span>
+            <div class="plan-header">
+              <h4>Lifetime Personal</h4>
+              <div class="plan-price">$19</div>
+              <span class="plan-period">Pay once &middot; Keep forever</span>
+            </div>
+            <ul class="plan-features">
+              <li>✓ Everything in Weekend Pass, permanently</li>
+              <li>✓ <strong>Offline signed key</strong> for all your devices</li>
+              <li>✓ <strong>All future satin fonts &amp; tools</strong> included</li>
+              <li>✓ Priority offline support &amp; updates</li>
+              <li>✓ 100% money-back guarantee</li>
+            </ul>
+            <div class="plan-footer">
+              <a href="https://santorocapital.gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Get Lifetime Pro ($19)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zero-Upload Trust FAQ -->
+      <div class="faq-accordion">
+        <h3 class="info-title">Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">Does StitchHoop upload my designs to the cloud or an external server?</summary>
+            <div class="faq-answer">
+              <p><strong>Never.</strong> StitchHoop runs 100% inside your local browser via pure JavaScript and WebCrypto with a strict Content Security Policy (<code>connect-src 'none'</code>). Zero bytes, zero designs, and zero telemetry ever leave your device.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do I transfer designs from my iPad to my embroidery machine?</summary>
+            <div class="faq-answer">
+              <p>Export your <code>.PES</code> or <code>.JEF</code> file to your iPad Files app. You can plug a standard USB flash drive into your iPad via a USB-C adapter, or open the file directly in the free Brother Artspira app to transfer wirelessly to your Brother PE535, SE600, SE700, or Skitch PP1.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">What if my embroidery machine only accepts 4×4" (100×100 mm) hoops?</summary>
+            <div class="faq-answer">
+              <p>StitchHoop includes built-in Brother 4×4" (100×100 mm), 5×7" (130×180 mm), and 6×10" (160×260 mm) visual hoops with real-time perimeter boundary checks. The status badge immediately warns you if your combined design exceeds your selected hoop before you start stitching.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Semantic Accessible Footer & SEO Guide Link -->
   <footer class="app-footer">
     <div class="footer-container">
-      <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Stickstudio for iPad, Chromebook, Mac &amp; PC</p>
+      <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Embroidery Studio for iPad, Chromebook, Mac &amp; PC</p>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="./convert-dst-to-pes-online-free.html" class="footer-link">Guide: Convert DST to PES Online Free</a>
         <a href="./merge-pes-dst-jef-ipad-chromebook.html" class="footer-link">Guide: Merging .PES, .DST &amp; .JEF on iPad &amp; Chromebook</a>
@@ -517,7 +656,7 @@
 
       <ul class="pro-feature-list">
         <li><strong>Multi-Design Merge</strong> — combine unlimited .PES, .DST &amp; .JEF files inside one hoop</li>
-        <li><strong>5 Parametric Satin Fonts</strong> — real zigzag satin names &amp; curved monograms with underlay</li>
+        <li><strong>5 Raised Satin Fonts</strong> — real zigzag satin names &amp; curved monograms with underlay</li>
         <li><strong>Overlap-Safe Color Sort &amp; Jump Trimmer</strong> — save dozens of manual thread changes safely</li>
         <li><strong>1-Click Basting Box &amp; Safe ±20% Resizer</strong> — with micro-stitch filter &amp; Brother v1 export</li>
       </ul>
@@ -555,7 +694,7 @@
                 <span class="activation-sep">&bull;</span>
                 <a href="https://colony-gumroad-hub.andreas-santoro.workers.dev/activate?product=stitchhoop-weekend" target="_blank" rel="noopener" class="activation-link-sub">Weekend Pass ($7) Activation</a>
               </div>
-              <p class="activation-airgap-note muted small-copy">Keeps StitchHoop 100% airgapped with strict <code>connect-src 'none'</code> (0 bytes uploaded).</p>
+              <p class="activation-airgap-note muted small-copy">100% offline unlock &mdash; zero cloud uploads or telemetry.</p>
             </li>
             <li>
               <span>Paste your signed <code>SHPRO-...</code> key below to unlock offline on this device.</span>
@@ -564,7 +703,7 @@
         </div>
 
         <label class="field">
-          <span>Already have your <code>SHPRO-...</code> offline key? Verify locally (Ed25519):</span>
+          <span>Already have your <code>SHPRO-...</code> offline key? Paste it here:</span>
           <textarea id="license-key-input" rows="3" placeholder="Paste SHPRO-... license key here" spellcheck="false" autocomplete="off"></textarea>
         </label>
         <div class="btn-row-spread">
