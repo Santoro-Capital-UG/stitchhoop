@@ -543,8 +543,28 @@
       <hr class="dialog-divider">
 
       <div class="license-unlock-box">
+        <div class="activation-callout" role="region" aria-label="Gumroad License Activation Instructions">
+          <div class="activation-callout-title">
+            <strong>Bought on Gumroad? 2-Step Offline Activation</strong>
+          </div>
+          <ol class="activation-steps">
+            <li>
+              <span>Convert your Gumroad License Key (<code>XXXX-XXXX-XXXX-XXXX</code>) once into your signed offline <code>SHPRO-...</code> key:</span>
+              <div class="activation-links">
+                <a href="https://colony-gumroad-hub.andreas-santoro.workers.dev/activate?product=stitchhoop-lifetime" target="_blank" rel="noopener" class="activation-link-main">&rarr; Activate Lifetime Pro ($19)</a>
+                <span class="activation-sep">&bull;</span>
+                <a href="https://colony-gumroad-hub.andreas-santoro.workers.dev/activate?product=stitchhoop-weekend" target="_blank" rel="noopener" class="activation-link-sub">Weekend Pass ($7) Activation</a>
+              </div>
+              <p class="activation-airgap-note muted small-copy">Keeps StitchHoop 100% airgapped with strict <code>connect-src 'none'</code> (0 bytes uploaded).</p>
+            </li>
+            <li>
+              <span>Paste your signed <code>SHPRO-...</code> key below to unlock offline on this device.</span>
+            </li>
+          </ol>
+        </div>
+
         <label class="field">
-          <span>Already have a license key? Verify 100% offline (Ed25519):</span>
+          <span>Already have your <code>SHPRO-...</code> offline key? Verify locally (Ed25519):</span>
           <textarea id="license-key-input" rows="3" placeholder="Paste SHPRO-... license key here" spellcheck="false" autocomplete="off"></textarea>
         </label>
         <div class="btn-row-spread">

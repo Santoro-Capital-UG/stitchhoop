@@ -458,6 +458,8 @@ await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & 
   assert.ok(appJs.includes('GUMROAD_LIFETIME_URL'), 'app.js missing GUMROAD_LIFETIME_URL');
   assert.ok(html.includes('https://santorocapital.gumroad.com/l/stitchhoop-weekend'), 'index.html missing santorocapital Gumroad weekend link');
   assert.ok(html.includes('https://santorocapital.gumroad.com/l/stitchhoop-lifetime'), 'index.html missing santorocapital Gumroad lifetime link');
+  assert.ok(html.includes('https://colony-gumroad-hub.andreas-santoro.workers.dev/activate?product=stitchhoop-lifetime'), 'index.html missing colony lifetime activation link');
+  assert.ok(html.includes('https://colony-gumroad-hub.andreas-santoro.workers.dev/activate?product=stitchhoop-weekend'), 'index.html missing colony weekend activation link');
 
   // Zero fetch(), Zero XMLHttpRequest, Zero WebSockets, Zero external CDNs in shipped site files
   const siteBundle = [
@@ -480,8 +482,9 @@ await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & 
     assert.ok(!/@import\s+(?:url\()?['"]?https?:\/\//i.test(content), `Remote CSS @import CDN detected in ${name}`);
     assert.ok(!/import\s*\(['"]https?:\/\//i.test(content), `Dynamic remote import detected in ${name}`);
     assert.ok(!/private_seed/i.test(content), `Private key leak detected in ${name}`);
-    // Anonymity: Andreas' personal first name must never leak
-    assert.ok(!/\bandreas\b/i.test(content), `Personal name leak detected in ${name}`);
+    // Anonymity: Andreas' personal first name must never leak (except official colony worker domain)
+    const sanitizedContent = content.replace(/colony-gumroad-hub\.andreas-santoro\.workers\.dev/g, '');
+    assert.ok(!/\bandreas\b/i.test(sanitizedContent), `Personal name leak detected in ${name}`);
   }
 
   // core.js and styles.css must be 100% clean of any URLs

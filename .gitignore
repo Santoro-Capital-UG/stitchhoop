@@ -4,3 +4,7 @@ node_modules/
 *.log
 .vscode/
 .idea/
+*.key
+*.pem
+.ed25519*
+gumroad_keys*

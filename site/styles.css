@@ -954,6 +954,70 @@ html, body {
 .license-feedback.ok { color: var(--success); }
 .license-feedback.err { color: var(--danger); }
 
+/* Gumroad Offline Key Activation Callout */
+.activation-callout {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.activation-callout-title {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.activation-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activation-steps li {
+  color: var(--text);
+}
+
+.activation-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 3px;
+}
+
+.activation-link-main {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.activation-link-sub {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.activation-link-main:hover,
+.activation-link-sub:hover {
+  opacity: 0.85;
+}
+
+.activation-sep {
+  color: var(--muted);
+}
+
+.activation-airgap-note {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+}
+
 /* App Footer & SEO Navigation */
 .app-footer {
   border-top: 1px solid var(--border);
