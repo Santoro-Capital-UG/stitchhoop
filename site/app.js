@@ -87,6 +87,82 @@ const state = {
 let nextLayerSeq = 1;
 
 // ============================================================================
+// Undo / Redo History Stack (Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z)
+// ============================================================================
+
+const HISTORY_LIMIT = 40;
+const historyStack = {
+  undo: [],
+  redo: [],
+};
+
+function cloneLayerForHistory(layer) {
+  return {
+    ...layer,
+    satinParams: layer.satinParams ? { ...layer.satinParams } : null,
+  };
+}
+
+function captureSnapshot() {
+  return {
+    layers: state.layers.map(cloneLayerForHistory),
+    selectedLayerId: state.selectedLayerId,
+    hoopId: state.hoopId,
+    bastingEnabled: state.bastingEnabled,
+    bastingMarginMm: state.bastingMarginMm,
+    colorSortApplied: state.colorSortApplied,
+    trimJumpsApplied: state.trimJumpsApplied,
+    trimThresholdMm: state.trimThresholdMm,
+  };
+}
+
+function syncHistoryButtons() {
+  if (el.btnUndo) el.btnUndo.disabled = historyStack.undo.length === 0;
+  if (el.btnRedo) el.btnRedo.disabled = historyStack.redo.length === 0;
+}
+
+function pushHistory(customSnap = null) {
+  historyStack.undo.push(customSnap || captureSnapshot());
+  if (historyStack.undo.length > HISTORY_LIMIT) historyStack.undo.shift();
+  historyStack.redo.length = 0;
+  syncHistoryButtons();
+}
+
+function applySnapshot(snap) {
+  state.layers = snap.layers.map(cloneLayerForHistory);
+  state.selectedLayerId = snap.selectedLayerId;
+  state.hoopId = snap.hoopId || '4x4';
+  state.bastingEnabled = Boolean(snap.bastingEnabled);
+  state.bastingMarginMm = snap.bastingMarginMm ?? 6;
+  state.colorSortApplied = Boolean(snap.colorSortApplied);
+  state.trimJumpsApplied = Boolean(snap.trimJumpsApplied);
+  state.trimThresholdMm = snap.trimThresholdMm ?? 3.0;
+  $$('[data-hoop]').forEach((btn) => btn.classList.toggle('active', btn.dataset.hoop === state.hoopId));
+  el.inpBastingMargin.value = String(state.bastingMarginMm);
+  el.outBastingMargin.textContent = `${state.bastingMarginMm} mm`;
+  el.inpTrimMm.value = String(state.trimThresholdMm);
+  el.outTrimMm.textContent = `${Number(state.trimThresholdMm).toFixed(1)} mm`;
+  recompileScene({ resetPlayback: false });
+  syncHistoryButtons();
+}
+
+function performUndo() {
+  if (historyStack.undo.length === 0) return;
+  historyStack.redo.push(captureSnapshot());
+  const prev = historyStack.undo.pop();
+  applySnapshot(prev);
+  showToast('Undid last change', 1800);
+}
+
+function performRedo() {
+  if (historyStack.redo.length === 0) return;
+  historyStack.undo.push(captureSnapshot());
+  const next = historyStack.redo.pop();
+  applySnapshot(next);
+  showToast('Redid change', 1800);
+}
+
+// ============================================================================
 // DOM References
 // ============================================================================
 
@@ -145,6 +221,10 @@ const el = {
   satinSwatches: $('#satin-swatches'),
   btnAddSatin: $('#btn-add-satin'),
   btnUpdateSatin: $('#btn-update-satin'),
+  btnPresetMonogram: $('#btn-preset-monogram'),
+  btnPresetArched: $('#btn-preset-arched'),
+  btnUndo: $('#btn-undo'),
+  btnRedo: $('#btn-redo'),
 
   btnColorSort: $('#btn-color-sort'),
   colorSortReport: $('#color-sort-report'),
@@ -334,6 +414,9 @@ function recompileScene({ resetPlayback = true } = {}) {
 // ============================================================================
 
 function addDesignLayer(design, meta = {}) {
+  if (meta.recordHistory !== false && state.layers.length > 0) {
+    pushHistory();
+  }
   const centered = centerDesign(design);
   const merge = meta.forceMerge ?? el.chkMergeImport.checked;
   if (!merge) {
@@ -386,6 +469,7 @@ function loadBundledSample(sampleId, options = {}) {
     name: sample.title,
     format: sample.format,
     forceMerge: options.forceMerge,
+    recordHistory: options.recordHistory,
     x: options.x,
     y: options.y,
   });
@@ -394,7 +478,10 @@ function loadBundledSample(sampleId, options = {}) {
   }
 }
 
-function loadWreathComboShowcase() {
+function loadWreathComboShowcase(options = {}) {
+  if (options.recordHistory !== false && state.layers.length > 0) {
+    pushHistory();
+  }
   state.layers = [];
   state.bastingEnabled = false;
   state.colorSortApplied = false;
@@ -421,12 +508,12 @@ function loadWreathComboShowcase() {
   const satinParams = {
     text: 'SOPHIA',
     fontId: 'serif-heirloom',
-    heightMm: 14,
+    heightMm: 11,
     densityMm: 0.40,
     pullCompMm: 0.20,
     arcRadiusMm: 0,
     underlay: 'auto',
-    colorHex: '#1D3557',
+    colorHex: '#7A2E4D',
   };
   const textDesign = generateSatinText(satinParams);
   const textLayer = {
@@ -436,7 +523,7 @@ function loadWreathComboShowcase() {
     format: 'SATIN',
     design: textDesign,
     x: 0,
-    y: -15,
+    y: -6,
     rotationDeg: 0,
     scale: 1.0,
     flipX: false,
@@ -449,7 +536,9 @@ function loadWreathComboShowcase() {
   setHoop('4x4', false);
   recompileScene({ resetPlayback: true });
   fitHoopToCanvas();
-  showToast('Loaded Wreath (.JEF) + Heirloom Satin Name! Try "Overlap-Safe Color Sort" in Pro Tools.');
+  if (!options.silent) {
+    showToast('Loaded Wreath (.JEF) + Berry-Plum Satin Name! Try "Overlap-Safe Color Sort" in Pro Tools.');
+  }
 }
 
 async function handleFiles(fileList) {
@@ -643,16 +732,19 @@ function renderLayersList() {
 
     actions.append(
       mkBtn(layer.visible ? '👁' : '◌', layer.visible ? 'Hide layer' : 'Show layer', () => {
+        pushHistory();
         layer.visible = !layer.visible;
         recompileScene({ resetPlayback: false });
       }),
       mkBtn('↑', 'Move layer earlier', () => {
         if (idx > 0) {
+          pushHistory();
           [state.layers[idx - 1], state.layers[idx]] = [state.layers[idx], state.layers[idx - 1]];
           recompileScene({ resetPlayback: false });
         }
       }),
       mkBtn('✕', 'Delete layer', () => {
+        pushHistory();
         state.layers = state.layers.filter((l) => l.id !== layer.id);
         if (state.selectedLayerId === layer.id) {
           state.selectedLayerId = state.layers[0]?.id || null;
@@ -752,6 +844,46 @@ function shadeHex(hex, delta) {
   return `rgb(${clamp(r + delta)}, ${clamp(g + delta)}, ${clamp(b + delta)})`;
 }
 
+// Cached tactile woven cotton linen texture pattern inside the wooden hoop
+const linenPatternCache = { light: null, dark: null };
+function getLinenPattern(isDark) {
+  const key = isDark ? 'dark' : 'light';
+  if (linenPatternCache[key]) return linenPatternCache[key];
+
+  const tile = document.createElement('canvas');
+  tile.width = 16;
+  tile.height = 16;
+  const tctx = tile.getContext('2d');
+
+  // Base unbleached cotton muslin / deep noir weave
+  tctx.fillStyle = isDark ? '#1B1618' : '#FAF7F0';
+  tctx.fillRect(0, 0, 16, 16);
+
+  // Fine horizontal weft fibers
+  for (let y = 0; y < 16; y += 2) {
+    tctx.fillStyle = isDark
+      ? (y % 4 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.12)')
+      : (y % 4 === 0 ? 'rgba(180,162,138,0.13)' : 'rgba(255,255,255,0.42)');
+    tctx.fillRect(0, y, 16, 1);
+  }
+  // Fine vertical warp fibers (cross-hatch weave)
+  for (let x = 0; x < 16; x += 2) {
+    tctx.fillStyle = isDark
+      ? (x % 4 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.09)')
+      : (x % 4 === 0 ? 'rgba(166,148,124,0.10)' : 'rgba(255,255,255,0.30)');
+    tctx.fillRect(x, 0, 1, 16);
+  }
+  // Subtle organic flax slub highlights
+  tctx.fillStyle = isDark ? 'rgba(255,240,220,0.025)' : 'rgba(148,125,98,0.07)';
+  tctx.fillRect(2, 6, 4, 1);
+  tctx.fillRect(10, 14, 5, 1);
+  tctx.fillRect(7, 1, 1, 4);
+
+  const pat = ctx.createPattern(tile, 'repeat');
+  linenPatternCache[key] = pat;
+  return pat;
+}
+
 function drawRoundedRect(x, y, w, h, r) {
   ctx.beginPath();
   if (typeof ctx.roundRect === 'function') {
@@ -774,8 +906,8 @@ function renderCanvas() {
 
   const isDark = document.documentElement.dataset.theme === 'dark';
 
-  // Subtle studio grid backdrop (Warm Ivory Linen in Light, Deep Needle Noir in Dark)
-  ctx.fillStyle = isDark ? '#141113' : '#F5F2EA';
+  // Subtle studio backdrop (Warm Ivory Linen in Light, Deep Needle Noir in Dark)
+  ctx.fillStyle = isDark ? '#141113' : '#F3EFE6';
   ctx.fillRect(0, 0, W, H);
 
   const hoop = HOOPS[state.hoopId];
@@ -785,29 +917,71 @@ function renderCanvas() {
   const [hx1, hy1] = worldToScreen(hwUnits, hhUnits);
   const hoopPxW = hx1 - hx0;
   const hoopPxH = hy1 - hy0;
+  const [cx, cy] = worldToScreen(0, 0);
 
-  // Outer physical embroidery hoop natural beechwood bezel
+  // Outer physical embroidery hoop natural beechwood bezel with warm wood sheen
   const bezel = Math.max(10, Math.min(22, 42 * state.zoom));
+  const outerR = Math.max(16, bezel * 1.4);
+  const innerR = Math.max(8, bezel * 0.65);
+
   ctx.save();
-  ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(60, 40, 30, 0.16)';
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 6;
-  ctx.fillStyle = isDark ? '#2D2227' : '#D4A373';
-  drawRoundedRect(hx0 - bezel, hy0 - bezel, hoopPxW + bezel * 2, hoopPxH + bezel * 2, Math.max(16, bezel * 1.4));
+  ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(60, 40, 30, 0.18)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 7;
+  const woodGrad = ctx.createLinearGradient(hx0 - bezel, hy0 - bezel, hx1 + bezel, hy1 + bezel);
+  if (isDark) {
+    woodGrad.addColorStop(0, '#3D2F35');
+    woodGrad.addColorStop(0.5, '#2E2328');
+    woodGrad.addColorStop(1, '#22191D');
+  } else {
+    woodGrad.addColorStop(0, '#E3B98C');
+    woodGrad.addColorStop(0.5, '#D4A373');
+    woodGrad.addColorStop(1, '#BA8653');
+  }
+  ctx.fillStyle = woodGrad;
+  drawRoundedRect(hx0 - bezel, hy0 - bezel, hoopPxW + bezel * 2, hoopPxH + bezel * 2, outerR);
   ctx.fill();
   ctx.restore();
 
-  // Inner fabric surface (Natural Unbleached Cotton Muslin look)
+  // Subtle outer bevel rim highlight on wooden hoop
   ctx.save();
-  drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, Math.max(8, bezel * 0.65));
-  ctx.fillStyle = isDark ? '#1B1618' : '#FCFBF7';
+  ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,248,236,0.55)';
+  ctx.lineWidth = 1.2;
+  drawRoundedRect(hx0 - bezel + 1, hy0 - bezel + 1, hoopPxW + bezel * 2 - 2, hoopPxH + bezel * 2 - 2, outerR - 1);
+  ctx.stroke();
+  ctx.restore();
+
+  // Inner fabric surface (Woven Cotton Linen cross-hatch texture inside wooden hoop)
+  ctx.save();
+  drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, innerR);
+  const linenPat = getLinenPattern(isDark);
+  ctx.fillStyle = linenPat || (isDark ? '#1B1618' : '#FAF7F0');
   ctx.fill();
   ctx.clip();
+
+  // Soft overhead studio daylight falloff across taut linen fabric
+  const fabricGlow = ctx.createRadialGradient(
+    cx - hoopPxW * 0.15,
+    cy - hoopPxH * 0.18,
+    hoopPxW * 0.08,
+    cx,
+    cy,
+    Math.max(hoopPxW, hoopPxH) * 0.72
+  );
+  if (isDark) {
+    fabricGlow.addColorStop(0, 'rgba(255,255,255,0.03)');
+    fabricGlow.addColorStop(1, 'rgba(0,0,0,0.18)');
+  } else {
+    fabricGlow.addColorStop(0, 'rgba(255,255,255,0.34)');
+    fabricGlow.addColorStop(1, 'rgba(130,104,78,0.08)');
+  }
+  ctx.fillStyle = fabricGlow;
+  ctx.fillRect(hx0, hy0, hoopPxW, hoopPxH);
 
   // Subtle 10mm fabric grid inside hoop
   const gridStepPx = 100 * state.zoom;
   if (gridStepPx >= 10) {
-    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(122, 46, 77, 0.065)';
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(122, 46, 77, 0.055)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = -hwUnits; x <= hwUnits; x += 100) {
@@ -824,25 +998,61 @@ function renderCanvas() {
   }
 
   // Center crosshairs
-  const [cx, cy] = worldToScreen(0, 0);
-  ctx.strokeStyle = isDark ? 'rgba(217, 101, 142, 0.26)' : 'rgba(122, 46, 77, 0.22)';
+  ctx.strokeStyle = isDark ? 'rgba(217, 101, 142, 0.24)' : 'rgba(122, 46, 77, 0.19)';
   ctx.setLineDash([5, 5]);
   ctx.beginPath();
   ctx.moveTo(hx0, cy); ctx.lineTo(hx1, cy);
   ctx.moveTo(cx, hy0); ctx.lineTo(cx, hy1);
   ctx.stroke();
   ctx.setLineDash([]);
+
+  // Subtle recessed wood-rim inner shadow on taut fabric
+  ctx.strokeStyle = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(110, 74, 42, 0.18)';
+  ctx.lineWidth = 4;
+  drawRoundedRect(hx0 + 1, hy0 + 1, hoopPxW - 2, hoopPxH - 2, innerR);
+  ctx.stroke();
   ctx.restore();
 
-  // Safe stitch perimeter border (turns red if design exceeds hoop)
-  const exceeds = state.compiledStats && !state.compiledStats.fitsHoops[state.hoopId];
-  ctx.strokeStyle = exceeds ? '#A82333' : (isDark ? '#5A464F' : '#B88350');
-  ctx.lineWidth = exceeds ? 2.4 : 1.5;
-  drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, Math.max(8, bezel * 0.65));
-  ctx.stroke();
+  // Detect real stitch-by-stitch hoop-boundary collision (any stitch crossing selected hoop margin)
+  const design = state.compiledDesign;
+  const stats = state.compiledStats;
+  let hasBoundaryCollision = Boolean(stats && !stats.fitsHoops[state.hoopId]);
+  const outOfBoundsPts = [];
+  if (design && stats) {
+    for (const s of design.stitches) {
+      if (s.cmd === 'STITCH' && (Math.abs(s.x) > hwUnits || Math.abs(s.y) > hhUnits)) {
+        hasBoundaryCollision = true;
+        outOfBoundsPts.push([s.x, s.y]);
+      }
+    }
+  }
+
+  // Safe stitch perimeter border (or bold dashed crimson collision warning ring if exceeded)
+  ctx.save();
+  if (hasBoundaryCollision) {
+    // Soft crimson danger halo around hoop rim
+    ctx.strokeStyle = 'rgba(168, 35, 51, 0.22)';
+    ctx.lineWidth = 7;
+    drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, innerR);
+    ctx.stroke();
+
+    // Crisp dashed crimson collision warning ring
+    ctx.strokeStyle = '#A82333';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([7, 4]);
+    drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, innerR);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    ctx.strokeStyle = isDark ? '#5A464F' : '#B88350';
+    ctx.lineWidth = 1.5;
+    drawRoundedRect(hx0, hy0, hoopPxW, hoopPxH, innerR);
+    ctx.stroke();
+  }
+  ctx.restore();
 
   // Hoop label badge
-  ctx.fillStyle = isDark ? '#A89FA5' : '#6A5E66';
+  ctx.fillStyle = hasBoundaryCollision ? '#A82333' : (isDark ? '#A89FA5' : '#6A5E66');
   ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
   if (W < 460) {
     ctx.textAlign = 'center';
@@ -853,21 +1063,21 @@ function renderCanvas() {
     ctx.fillText(`${hoop.label} — ${hoop.machines}`, hx0 + 4, hy0 - bezel - 6);
   }
 
-  // Render Compiled Stitches up to playbackIndex
-  const design = state.compiledDesign;
-  const stats = state.compiledStats;
+  // Render Compiled Stitches up to playbackIndex with Glossy 3D Rayon Thread Sheen
   if (design && stats) {
     const limit = state.playbackIndex;
-    const threadWidth = Math.max(1.15, Math.min(4.2, 4.1 * state.zoom));
+    const threadWidth = Math.max(1.25, Math.min(4.4, 4.25 * state.zoom));
     let drawn = 0;
     let needlePt = null;
-    let needleColor = '#1D3557';
+    let needleColor = '#7A2E4D';
 
     for (const blk of stats.blocks) {
       if (drawn >= limit) break;
       const baseHex = blk.color.hex;
-      const shadowColor = isDark ? 'rgba(0,0,0,0.55)' : 'rgba(15,23,42,0.28)';
-      const highlightColor = shadeHex(baseHex, 52);
+      const shadowColor = isDark ? 'rgba(0,0,0,0.58)' : 'rgba(43, 28, 35, 0.26)';
+      const deepThreadEdge = shadeHex(baseHex, -34);
+      const warmHighlight = shadeHex(baseHex, 66);
+      const glossHighlight = shadeHex(baseHex, 108);
 
       // Collect visible segments in this block
       const segments = [];
@@ -894,7 +1104,7 @@ function renderCanvas() {
       // Draw optional jump lines
       if (state.showJumps && jumps.length) {
         ctx.save();
-        ctx.strokeStyle = isDark ? 'rgba(200,210,230,0.28)' : 'rgba(60,70,90,0.26)';
+        ctx.strokeStyle = isDark ? 'rgba(200,210,230,0.28)' : 'rgba(82, 70, 78, 0.28)';
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -914,42 +1124,126 @@ function renderCanvas() {
       ctx.lineJoin = 'round';
 
       if (state.show3D) {
-        // Pass 1: Soft fabric contact shadow
-        ctx.strokeStyle = shadowColor;
-        ctx.lineWidth = threadWidth + 1.1;
-        ctx.beginPath();
-        for (const [x0, y0, x1, y1] of segments) {
+        // Precompute screen coordinates & anisotropic studio light sheen buckets
+        const screenSegs = new Array(segments.length);
+        const brightSheenSegs = [];
+        const midSheenSegs = [];
+        const lightAngle = -Math.PI * 0.28; // Upper-left window studio light
+
+        for (let i = 0; i < segments.length; i++) {
+          const [x0, y0, x1, y1] = segments[i];
           const [sx0, sy0] = worldToScreen(x0, y0);
           const [sx1, sy1] = worldToScreen(x1, y1);
-          ctx.moveTo(sx0 + 0.7, sy0 + 0.9);
-          ctx.lineTo(sx1 + 0.7, sy1 + 0.9);
+          const dx = sx1 - sx0;
+          const dy = sy1 - sy0;
+          const len = Math.hypot(dx, dy);
+          screenSegs[i] = [sx0, sy0, sx1, sy1, dx, dy, len];
+
+          // Anisotropic cylindrical silk/rayon reflection peaks when light hits perpendicular to stitch fiber
+          if (len > 0.7) {
+            const ang = Math.atan2(dy, dx);
+            const glossFactor = Math.abs(Math.sin(ang - lightAngle));
+            if (glossFactor >= 0.56) {
+              brightSheenSegs.push(screenSegs[i]);
+            } else {
+              midSheenSegs.push(screenSegs[i]);
+            }
+          }
+        }
+
+        // Pass 1: Soft warm fabric contact shadow
+        ctx.strokeStyle = shadowColor;
+        ctx.lineWidth = threadWidth + 1.25;
+        ctx.beginPath();
+        for (const [sx0, sy0, sx1, sy1] of screenSegs) {
+          ctx.moveTo(sx0 + 0.65, sy0 + 0.95);
+          ctx.lineTo(sx1 + 0.65, sy1 + 0.95);
         }
         ctx.stroke();
 
-        // Pass 2: Main twisted embroidery thread body
+        // Pass 2: Deep cylindrical underside bevel of raised thread
+        ctx.strokeStyle = deepThreadEdge;
+        ctx.lineWidth = threadWidth + 0.35;
+        ctx.beginPath();
+        for (const [sx0, sy0, sx1, sy1] of screenSegs) {
+          ctx.moveTo(sx0 + 0.25, sy0 + 0.35);
+          ctx.lineTo(sx1 + 0.25, sy1 + 0.35);
+        }
+        ctx.stroke();
+
+        // Pass 3: Main saturated twisted rayon embroidery thread body
         ctx.strokeStyle = baseHex;
         ctx.lineWidth = threadWidth;
         ctx.beginPath();
-        for (const [x0, y0, x1, y1] of segments) {
-          const [sx0, sy0] = worldToScreen(x0, y0);
-          const [sx1, sy1] = worldToScreen(x1, y1);
+        for (const [sx0, sy0, sx1, sy1] of screenSegs) {
           ctx.moveTo(sx0, sy0);
           ctx.lineTo(sx1, sy1);
         }
         ctx.stroke();
 
-        // Pass 3: Specular rayon sheen highlight along upper thread ridge
-        ctx.strokeStyle = highlightColor;
-        ctx.globalAlpha = 0.48;
-        ctx.lineWidth = Math.max(0.6, threadWidth * 0.36);
-        ctx.beginPath();
-        for (const [x0, y0, x1, y1] of segments) {
-          const [sx0, sy0] = worldToScreen(x0, y0);
-          const [sx1, sy1] = worldToScreen(x1, y1);
-          ctx.moveTo(sx0 - 0.35, sy0 - 0.45);
-          ctx.lineTo(sx1 - 0.35, sy1 - 0.45);
+        // Pass 4A: Soft directional rayon luster across all fibers
+        if (midSheenSegs.length) {
+          ctx.strokeStyle = warmHighlight;
+          ctx.globalAlpha = 0.42;
+          ctx.lineWidth = Math.max(0.65, threadWidth * 0.44);
+          ctx.beginPath();
+          for (const [sx0, sy0, sx1, sy1] of midSheenSegs) {
+            ctx.moveTo(sx0 - 0.28, sy0 - 0.38);
+            ctx.lineTo(sx1 - 0.28, sy1 - 0.38);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
+
+        // Pass 4B: Bright anisotropic silk/rayon gloss band along light-catching satin ridges
+        if (brightSheenSegs.length) {
+          ctx.strokeStyle = warmHighlight;
+          ctx.globalAlpha = 0.62;
+          ctx.lineWidth = Math.max(0.75, threadWidth * 0.48);
+          ctx.beginPath();
+          for (const [sx0, sy0, sx1, sy1] of brightSheenSegs) {
+            // Highlight concentrated along the raised center 74% crown of each stitch
+            const mx0 = sx0 + (sx1 - sx0) * 0.13 - 0.3;
+            const my0 = sy0 + (sy1 - sy0) * 0.13 - 0.4;
+            const mx1 = sx0 + (sx1 - sx0) * 0.87 - 0.3;
+            const my1 = sy0 + (sy1 - sy0) * 0.87 - 0.4;
+            ctx.moveTo(mx0, my0);
+            ctx.lineTo(mx1, my1);
+          }
+          ctx.stroke();
+
+          // Crisp narrow specular silk glint on stitch crest
+          ctx.strokeStyle = glossHighlight;
+          ctx.globalAlpha = 0.56;
+          ctx.lineWidth = Math.max(0.45, threadWidth * 0.22);
+          ctx.beginPath();
+          for (const [sx0, sy0, sx1, sy1] of brightSheenSegs) {
+            const mx0 = sx0 + (sx1 - sx0) * 0.24 - 0.38;
+            const my0 = sy0 + (sy1 - sy0) * 0.24 - 0.48;
+            const mx1 = sx0 + (sx1 - sx0) * 0.76 - 0.38;
+            const my1 = sy0 + (sy1 - sy0) * 0.76 - 0.48;
+            ctx.moveTo(mx0, my0);
+            ctx.lineTo(mx1, my1);
+          }
+          ctx.stroke();
+        }
+
+        // Pass 5: Subtle needle-penetration dimples at stitch lock-in points when zoomed closely
+        if (state.zoom >= 0.24) {
+          ctx.fillStyle = isDark ? 'rgba(0,0,0,0.34)' : 'rgba(43, 28, 35, 0.16)';
+          ctx.globalAlpha = 1;
+          const rDot = Math.max(0.55, Math.min(1.15, threadWidth * 0.24));
+          ctx.beginPath();
+          for (let i = 0; i < screenSegs.length; i++) {
+            const [sx0, sy0, sx1, sy1, , , len] = screenSegs[i];
+            if (len < 2.2) continue;
+            ctx.moveTo(sx0 + rDot, sy0);
+            ctx.arc(sx0, sy0, rDot, 0, Math.PI * 2);
+            ctx.moveTo(sx1 + rDot, sy1);
+            ctx.arc(sx1, sy1, rDot, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+
         ctx.globalAlpha = 1;
       } else {
         ctx.strokeStyle = baseHex;
@@ -965,24 +1259,115 @@ function renderCanvas() {
       }
     }
 
-    // Update playback color dot
-    el.playbackColorDot.style.background = needleColor;
-
-    // Draw animated needle reticle during playback scrubbing
-    if (needlePt && state.playbackIndex < state.playbackTotal) {
-      const [nx, ny] = worldToScreen(needlePt.x, needlePt.y);
+    // Highlight any stitches breaching the wooden hoop boundary
+    if (outOfBoundsPts.length > 0) {
       ctx.save();
-      ctx.strokeStyle = '#e63946';
-      ctx.lineWidth = 2;
+      ctx.fillStyle = 'rgba(168, 35, 51, 0.72)';
       ctx.beginPath();
-      ctx.arc(nx, ny, 8, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = '#e63946';
-      ctx.beginPath();
-      ctx.arc(nx, ny, 2.5, 0, Math.PI * 2);
+      const step = Math.max(1, Math.floor(outOfBoundsPts.length / 80));
+      for (let i = 0; i < outOfBoundsPts.length; i += step) {
+        const [ox, oy] = worldToScreen(outOfBoundsPts[i][0], outOfBoundsPts[i][1]);
+        ctx.moveTo(ox + 2.5, oy);
+        ctx.arc(ox, oy, 2.5, 0, Math.PI * 2);
+      }
       ctx.fill();
       ctx.restore();
     }
+
+    // Update playback color dot
+    el.playbackColorDot.style.background = needleColor;
+
+    // Draw crisp realistic silver needle-eye marker during ▶ Simulate playback or scrubbing
+    if (needlePt && (state.playing || state.playbackIndex < state.playbackTotal)) {
+      const [nx, ny] = worldToScreen(needlePt.x, needlePt.y);
+      ctx.save();
+
+      // 1. Translucent embroidery presser-foot ring around active needle point
+      ctx.fillStyle = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.68)';
+      ctx.strokeStyle = isDark ? '#CBD5E1' : '#64748B';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2. Active stitch entry pinhole ring in thread color
+      ctx.fillStyle = needleColor;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Soft diagonal cast shadow of steel needle on linen
+      ctx.strokeStyle = isDark ? 'rgba(0,0,0,0.5)' : 'rgba(43,37,41,0.22)';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(nx + 1, ny + 2);
+      ctx.lineTo(nx + 24, ny - 22);
+      ctx.stroke();
+
+      // 4. Angled brushed silver metallic embroidery needle shaft
+      ctx.translate(nx, ny);
+      ctx.rotate(-0.92); // ~-53° ergonomic studio angle pointing into stitch point
+      const needleGrad = ctx.createLinearGradient(0, -2.5, 0, 2.5);
+      needleGrad.addColorStop(0, '#FFFFFF');
+      needleGrad.addColorStop(0.42, '#DCE3EC');
+      needleGrad.addColorStop(0.75, '#7C8797');
+      needleGrad.addColorStop(1, '#334155');
+
+      ctx.fillStyle = needleGrad;
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);               // Sharp needle tip at exact stitch coordinate
+      ctx.lineTo(8, -1.65);
+      ctx.lineTo(36, -2.1);
+      ctx.quadraticCurveTo(39, 0, 36, 2.1);
+      ctx.lineTo(8, 1.65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. Crisp dark silver needle-eye near lower shaft (machine embroidery needle!)
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath();
+      ctx.ellipse(10.5, 0, 3.1, 0.85, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 6. Live thread strand looping through the needle eye into the fabric
+      ctx.strokeStyle = needleColor;
+      ctx.lineWidth = 1.65;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0.8, 0.2);
+      ctx.quadraticCurveTo(6, 3.6, 10.5, 0.2);
+      ctx.quadraticCurveTo(18, -7.5, 31, -11);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+
+  // On-canvas hoop collision banner pill when any stitch exceeds selected hoop margin
+  if (hasBoundaryCollision) {
+    ctx.save();
+    const warnText = `⚠ Exceeds ${hoop.shortLabel} hoop margin — resize or switch hoop`;
+    ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    const tw = ctx.measureText(warnText).width;
+    const pw = Math.min(W - 24, tw + 22);
+    const px = (W - pw) / 2;
+    const py = H - 34;
+    drawRoundedRect(px, py, pw, 24, 12);
+    ctx.fillStyle = isDark ? 'rgba(168, 35, 51, 0.92)' : 'rgba(253, 237, 239, 0.96)';
+    ctx.fill();
+    ctx.strokeStyle = '#A82333';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = isDark ? '#FFFFFF' : '#A82333';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(warnText, W / 2, py + 12.5, pw - 14);
+    ctx.restore();
   }
 
   // Render Density Heatmap Overlay
@@ -1063,6 +1448,8 @@ function initCanvasInteraction() {
   let dragMode = null; // 'layer' | 'pan' | 'pinch'
   let startScreen = [0, 0];
   let startLayerPos = [0, 0];
+  let dragBeforeSnap = null;
+  let dragMoved = false;
   let startPan = [0, 0];
   let pinchStartDist = 0;
   let pinchStartZoom = 0.28;
@@ -1105,10 +1492,14 @@ function initCanvasInteraction() {
       state.selectedLayerId = hit.id;
       dragMode = 'layer';
       startLayerPos = [hit.x || 0, hit.y || 0];
+      dragBeforeSnap = captureSnapshot();
+      dragMoved = false;
       syncUI();
       renderCanvas();
     } else {
       dragMode = 'pan';
+      dragBeforeSnap = null;
+      dragMoved = false;
       startPan = [state.panX, state.panY];
     }
   });
@@ -1134,11 +1525,16 @@ function initCanvasInteraction() {
     if (dragMode === 'layer') {
       const sel = getSelectedLayer();
       if (!sel) return;
-      sel.x = Math.round(startLayerPos[0] + dx / state.zoom);
-      sel.y = Math.round(startLayerPos[1] + dy / state.zoom);
-      el.inpLayerX.value = String(Math.round(sel.x / 10));
-      el.inpLayerY.value = String(Math.round(sel.y / 10));
-      recompileScene({ resetPlayback: false });
+      const nx = Math.round(startLayerPos[0] + dx / state.zoom);
+      const ny = Math.round(startLayerPos[1] + dy / state.zoom);
+      if (nx !== sel.x || ny !== sel.y) {
+        dragMoved = true;
+        sel.x = nx;
+        sel.y = ny;
+        el.inpLayerX.value = String(Math.round(sel.x / 10));
+        el.inpLayerY.value = String(Math.round(sel.y / 10));
+        recompileScene({ resetPlayback: false });
+      }
     } else if (dragMode === 'pan') {
       state.panX = startPan[0] + dx;
       state.panY = startPan[1] + dy;
@@ -1147,6 +1543,11 @@ function initCanvasInteraction() {
   });
 
   const endDrag = (e) => {
+    if (dragMode === 'layer' && dragMoved && dragBeforeSnap) {
+      pushHistory(dragBeforeSnap);
+    }
+    dragBeforeSnap = null;
+    dragMoved = false;
     activePointers.delete(e.pointerId);
     if (activePointers.size === 0) dragMode = null;
   };
@@ -1244,7 +1645,7 @@ function initSatinControls() {
     el.satinFontSelect.appendChild(opt);
   });
 
-  const swatches = ['#1D3557', '#E0243C', '#266141', '#F0A500', '#7B2CBF', '#C2185B', '#141414', '#00A8E8'];
+  const swatches = ['#7A2E4D', '#1D3557', '#E0243C', '#2F6F56', '#C48422', '#7B2CBF', '#141414', '#00A8E8'];
   swatches.forEach((hex) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -1279,6 +1680,71 @@ function initSatinControls() {
     colorHex: el.satinColor.value,
   });
 
+  const applySatinPreset = (params, label, posY = 0) => {
+    el.satinTextInput.value = params.text;
+    el.satinFontSelect.value = params.fontId;
+    el.satinHeight.value = String(params.heightMm);
+    el.outSatinHeight.textContent = `${params.heightMm} mm`;
+    el.satinDensity.value = String(params.densityMm);
+    el.outSatinDensity.textContent = `${Number(params.densityMm).toFixed(2)} mm`;
+    el.satinPull.value = String(params.pullCompMm);
+    el.outSatinPull.textContent = `${Number(params.pullCompMm).toFixed(2)} mm`;
+    el.satinArc.value = String(params.arcRadiusMm || 0);
+    el.outSatinArc.textContent = params.arcRadiusMm ? `Arch +${params.arcRadiusMm} mm` : 'Straight';
+    el.satinUnderlay.value = params.underlay || 'auto';
+    el.satinColor.value = params.colorHex;
+    el.satinColorHex.textContent = params.colorHex.toUpperCase();
+
+    const design = generateSatinText(params);
+    const sel = getSelectedLayer();
+    if (sel && sel.kind === 'satin_text') {
+      pushHistory();
+      sel.satinParams = params;
+      sel.name = `Satin: ${params.text}`;
+      sel.design = design;
+      sel.y = posY;
+      recompileScene({ resetPlayback: true });
+    } else {
+      addDesignLayer(design, {
+        name: `Satin: ${params.text}`,
+        kind: 'satin_text',
+        format: 'SATIN',
+        forceMerge: true,
+        x: 0,
+        y: posY,
+        satinParams: params,
+      });
+    }
+    showToast(`Applied ${label} ("${params.text}" · ${design.meta.satinStitchCount} satin stitches)`);
+  };
+
+  el.btnPresetMonogram.addEventListener('click', () => {
+    applySatinPreset({
+      text: 'A.M.S',
+      fontId: 'monogram-deco',
+      heightMm: 18,
+      densityMm: 0.40,
+      pullCompMm: 0.20,
+      arcRadiusMm: 0,
+      underlay: 'auto',
+      colorHex: '#7A2E4D',
+    }, 'Classic 3-Letter Monogram', 0);
+  });
+
+  el.btnPresetArched.addEventListener('click', () => {
+    const hasWreath = state.layers.some((l) => /wreath/i.test(l.name));
+    applySatinPreset({
+      text: 'SOPHIA',
+      fontId: 'serif-heirloom',
+      heightMm: 12,
+      densityMm: 0.40,
+      pullCompMm: 0.20,
+      arcRadiusMm: 70,
+      underlay: 'auto',
+      colorHex: '#7A2E4D',
+    }, 'Arched Wreath Name', hasWreath ? -20 : 0);
+  });
+
   el.btnAddSatin.addEventListener('click', () => {
     const params = readSatinParams();
     const design = generateSatinText(params);
@@ -1297,6 +1763,7 @@ function initSatinControls() {
   el.btnUpdateSatin.addEventListener('click', () => {
     const sel = getSelectedLayer();
     if (!sel || sel.kind !== 'satin_text') return;
+    pushHistory();
     const params = readSatinParams();
     sel.satinParams = params;
     sel.name = `Satin: ${params.text}`;
@@ -1413,6 +1880,7 @@ function initApp() {
 
   // Clear All
   $('#btn-clear-all').addEventListener('click', () => {
+    if (state.layers.length > 0) pushHistory();
     state.layers = [];
     state.selectedLayerId = null;
     state.bastingEnabled = false;
@@ -1421,7 +1889,40 @@ function initApp() {
     recompileScene({ resetPlayback: true });
   });
 
-  // Selected Layer Transform Controls
+  // Undo / Redo toolbar buttons & keyboard shortcuts (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y)
+  el.btnUndo.addEventListener('click', performUndo);
+  el.btnRedo.addEventListener('click', performRedo);
+  document.addEventListener('keydown', (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const key = e.key.toLowerCase();
+    if (key === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      performUndo();
+    } else if ((key === 'z' && e.shiftKey) || (key === 'y' && !e.metaKey)) {
+      e.preventDefault();
+      performRedo();
+    }
+  });
+
+  // Selected Layer Transform Controls (snapshot on pointerdown/focus so sliders create 1 clean Undo step)
+  let transformStartSnap = null;
+  const markTransformStart = () => {
+    if (!transformStartSnap) transformStartSnap = captureSnapshot();
+  };
+  const commitTransformSnap = () => {
+    if (transformStartSnap) {
+      pushHistory(transformStartSnap);
+      transformStartSnap = null;
+    }
+  };
+  [el.inpLayerX, el.inpLayerY, el.inpLayerRot, el.inpLayerScale].forEach((inp) => {
+    inp.addEventListener('pointerdown', markTransformStart);
+    inp.addEventListener('focus', markTransformStart);
+    inp.addEventListener('change', commitTransformSnap);
+  });
+
   el.inpLayerX.addEventListener('input', () => {
     const sel = getSelectedLayer();
     if (!sel) return;
@@ -1453,6 +1954,7 @@ function initApp() {
   $('#btn-layer-center').addEventListener('click', () => {
     const sel = getSelectedLayer();
     if (!sel) return;
+    pushHistory();
     sel.x = 0;
     sel.y = 0;
     recompileScene({ resetPlayback: false });
@@ -1460,12 +1962,14 @@ function initApp() {
   $('#btn-layer-flipx').addEventListener('click', () => {
     const sel = getSelectedLayer();
     if (!sel) return;
+    pushHistory();
     sel.flipX = !sel.flipX;
     recompileScene({ resetPlayback: false });
   });
   $('#btn-layer-rot90').addEventListener('click', () => {
     const sel = getSelectedLayer();
     if (!sel) return;
+    pushHistory();
     sel.rotationDeg = (((sel.rotationDeg || 0) + 90 + 180) % 360) - 180;
     recompileScene({ resetPlayback: false });
   });
@@ -1510,6 +2014,7 @@ function initApp() {
   // Pro Tools
   el.btnColorSort.addEventListener('click', () => {
     if (!state.compiledDesign) return showToast('Load a design first.');
+    pushHistory();
     state.colorSortApplied = true;
     recompileScene({ resetPlayback: false });
     if (state.lastColorSortReport) {
@@ -1523,6 +2028,7 @@ function initApp() {
   });
   el.btnTrimJumps.addEventListener('click', () => {
     if (!state.compiledDesign) return showToast('Load a design first.');
+    pushHistory();
     state.trimJumpsApplied = true;
     recompileScene({ resetPlayback: false });
     if (state.lastTrimReport) {
@@ -1537,6 +2043,7 @@ function initApp() {
   });
   el.btnToggleBasting.addEventListener('click', () => {
     if (!state.compiledDesign) return showToast('Load a design first.');
+    pushHistory();
     state.bastingEnabled = !state.bastingEnabled;
     recompileScene({ resetPlayback: false });
     showToast(state.bastingEnabled ? 'Added 1-Click Basting Box as Stop #1' : 'Removed Basting Box');
@@ -1578,10 +2085,18 @@ function initApp() {
 
   // Ensure 4x4" is synchronously active from frame 0
   setHoop('4x4', false);
+  syncHistoryButtons();
 
-  // Restore license & boot cleanly with Botanical Heart (.PES) silently without obscuring toast
+  // Support Flagship ?demo=1 multi-layer Wreath + Berry-Plum Satin Monogram showcase
+  const isFlagshipDemo = new URLSearchParams(window.location.search).get('demo') === '1';
+
+  // Restore license & boot cleanly silently without obscuring toast
   restoreSavedLicense().then(() => {
-    loadBundledSample('botanical-heart', { forceMerge: false, silent: true });
+    if (isFlagshipDemo) {
+      loadWreathComboShowcase({ silent: true, recordHistory: false });
+    } else {
+      loadBundledSample('botanical-heart', { forceMerge: false, silent: true, recordHistory: false });
+    }
   });
 }
 

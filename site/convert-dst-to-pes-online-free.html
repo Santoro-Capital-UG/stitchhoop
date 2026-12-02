@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,389 +11,263 @@
   <!-- Strict Zero-Upload Content Security Policy (connect-src 'none'; Zero CDN) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';">
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='16' stroke='%23D4A373' stroke-width='2.8'/%3E%3Crect x='17.5' y='1' width='5' height='3.5' rx='1' fill='%23C48422'/%3E%3Ccircle cx='20' cy='20' r='14.5' fill='%23F5F2EA'/%3E%3Cpath d='M25 14.5 C25 11.5,15.5 11.5,15.5 15.5 C15.5 19.5,25 19.5,25 24 C25 28,15 28,15 24.5' stroke='%237A2E4D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
-  <style>
-    .seo-page-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
-    .seo-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-    }
-    .seo-hero {
-      margin-bottom: 36px;
-    }
-    .seo-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .seo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .seo-badge-accent {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .seo-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 16px;
-    }
-    .seo-subtitle {
-      font-size: 1.15rem;
-      line-height: 1.55;
-      color: var(--muted);
-      margin: 0 0 24px;
-    }
-    .seo-cta-box {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      margin: 28px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .seo-cta-text h3 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-    }
-    .seo-cta-text p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .seo-section {
-      margin: 40px 0;
-    }
-    .seo-section h2 {
-      font-size: 1.6rem;
-      margin: 0 0 16px;
-      letter-spacing: -0.01em;
-    }
-    .seo-section p, .seo-section li {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text);
-    }
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.95rem;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      text-align: left;
-    }
-    .comparison-table th {
-      background: var(--bg-card);
-      font-weight: 700;
-    }
-    .comparison-table tr:nth-child(even) {
-      background: rgba(125, 125, 125, 0.04);
-    }
-    .step-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      margin-bottom: 16px;
-    }
-    .step-num {
-      display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      font-weight: 800;
-      font-size: 13px;
-      margin-right: 8px;
-    }
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-      padding: 18px 0;
-    }
-    .faq-item:first-of-type {
-      border-top: 1px solid var(--border);
-    }
-    .faq-q {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 0 0 8px;
-    }
-    .faq-a {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--bg-canvas);
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-  </style>
 </head>
 <body>
-  <div class="seo-page-container">
-    <header class="seo-header-bar">
-      <div class="brand">
-        <svg class="logo-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2"/>
-          <ellipse cx="16" cy="16" rx="9" ry="12" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M16 6v20M8 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <a class="skip-link" href="#guide-main">Skip to conversion guide</a>
+
+  <!-- Single-Row Craft Atelier Topbar (100% CI Match) -->
+  <header class="topbar" role="banner">
+    <a href="./index.html" class="brand-group" style="text-decoration: none;">
+      <div class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-label="StitchHoop Logo">
+          <circle cx="20" cy="20" r="16" stroke="#D4A373" stroke-width="2.5" />
+          <rect x="17.5" y="1" width="5" height="3.5" rx="1" fill="#C48422" />
+          <line x1="16" y1="2.75" x2="24" y2="2.75" stroke="#9A6517" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="14.5" fill="#F5F2EA" />
+          <path d="M25 14.5 C25 11.5, 15.5 11.5, 15.5 15.5 C15.5 19.5, 25 19.5, 25 24 C25 28, 15 28, 15 24.5"
+                stroke="#7A2E4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="12" y1="28" x2="28" y2="12" stroke="#2B2529" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.5 2.5" />
+          <circle cx="20" cy="19.5" r="1.5" fill="#C48422" />
         </svg>
-        <span class="brand-name" style="font-size: 1.3rem;">StitchHoop</span>
       </div>
-      <a href="./index.html" class="btn btn-primary">Open Live Converter &rarr;</a>
-    </header>
+      <div>
+        <span class="brand-title" style="display: block;">StitchHoop</span>
+        <p class="brand-sub">Browser Embroidery Studio for iPad &amp; Chromebook</p>
+      </div>
+    </a>
 
-    <main>
-      <article>
-        <header class="seo-hero">
-          <div class="seo-badge-row">
-            <span class="seo-badge seo-badge-accent">Free Online Converter</span>
-            <span class="seo-badge">100% Client-Side &middot; Zero Cloud Upload</span>
-            <span class="seo-badge">Tajima .DST &rarr; Brother .PES</span>
-            <span class="seo-badge">Janome .JEF &rarr; Brother .PES</span>
-            <span class="seo-badge">iPadOS &middot; ChromeOS &middot; Mac &middot; Windows</span>
+    <div class="trust-pill" title="Enforced by strict Content-Security-Policy (connect-src 'none'): zero files ever leave your device.">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>100% On-Device · Zero Upload</span>
+    </div>
+
+    <nav class="guide-topbar-links" aria-label="Primary guide navigation">
+      <a href="./merge-pes-dst-jef-ipad-chromebook.html" class="guide-nav-link">iPad Merge Guide</a>
+      <a href="./index.html" class="btn btn-primary">Open Studio App &rarr;</a>
+    </nav>
+  </header>
+
+  <main id="guide-main" class="guide-shell">
+    <article>
+      <!-- Craft Atelier Hero Card -->
+      <header class="guide-hero">
+        <div class="guide-badge-row">
+          <span class="guide-pill guide-pill-berry">Free Format Converter</span>
+          <span class="guide-pill guide-pill-gold"><span class="fmt-tag fmt-dst">.DST</span> &rarr; <span class="fmt-tag fmt-pes">.PES</span></span>
+          <span class="guide-pill guide-pill-sage"><span class="fmt-tag fmt-jef">.JEF</span> &rarr; <span class="fmt-tag fmt-pes">.PES</span></span>
+          <span class="guide-pill">iPadOS &middot; ChromeOS &middot; Mac &middot; PC</span>
+        </div>
+
+        <h1 class="guide-title">Convert <span class="accent-word">.DST to .PES</span> Online Free &mdash; 100% On-Device &amp; Zero Upload</h1>
+        <p class="guide-subtitle">
+          Turn commercial Tajima <strong>.DST</strong> or Janome <strong>.JEF</strong> embroidery files into crisp, Brother-ready <strong>.PES</strong> files for your PE535, SE600, SE700, PE800, PE900, or Skitch PP1 &mdash; directly in Safari or Chrome with zero cloud servers and lossless stitch precision.
+        </p>
+
+        <div class="guide-cta-band">
+          <div>
+            <h2>Convert Your .DST to .PES in Seconds</h2>
+            <p>Drop any embroidery file onto the woven linen hoop. Inspect 3D stitches, verify 4&times;4&Prime; fit, and export .PES free forever.</p>
           </div>
-          <h1 class="seo-title">Convert DST to PES Online Free — 100% In-Browser &amp; Zero Upload</h1>
-          <p class="seo-subtitle">
-            Need to convert commercial Tajima <strong>.DST</strong> or Janome <strong>.JEF</strong> files to Brother <strong>.PES</strong> for your PE800, PE900, SE600, or Skitch PP1? StitchHoop converts embroidery files directly inside your browser on iPad, Chromebook, Mac, or PC with zero cloud servers, zero tracking, and lossless coordinate precision.
+          <div class="guide-cta-actions">
+            <a href="./index.html" class="btn btn-primary">Launch Free Converter &rarr;</a>
+            <a href="./index.html?demo=1" class="btn btn-secondary">✨ Try Wreath + Monogram Demo</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Section 1: Why DST -> PES Requires Real Binary Translation -->
+      <section class="guide-section">
+        <h2>Why Converting DST to PES Is More Than Renaming a File</h2>
+        <div class="guide-card">
+          <p style="margin-top: 0;">
+            Many crafters purchase commercial embroidery designs from Etsy or boutique digitizers and discover only a Tajima <strong>.DST</strong> file inside the ZIP folder. Trying to load that .DST directly on a home Brother machine (like the Brother PE535, SE600, or PE800) fails or stitches in bizarre colors for three key reasons:
           </p>
-          <div class="seo-cta-box">
-            <div class="seo-cta-text">
-              <h3>Convert Your .DST to .PES Instantly</h3>
-              <p>Drag &amp; drop any embroidery file. Instant preview, color assignment, and one-click .PES export.</p>
+          <ul>
+            <li><strong>Tajima .DST stores zero thread colors:</strong> Commercial multi-needle Tajima machines rely on operators threading physical needles 1&ndash;15. The .DST binary format records raw ternary stitch deltas and generic <span class="code-pill">STOP</span> commands &mdash; never Brother color shades.</li>
+            <li><strong>Brother .PES requires a clean PEC header:</strong> Brother and Baby Lock machines expect a structured v1 <span class="code-pill">#PES0001</span> container with a valid Brother PEC color palette table and stitch preview block.</li>
+            <li><strong>Cloud converters put paid designs at risk:</strong> Uploading licensed Etsy artwork or client monograms to unknown web servers breaks designer terms and often strips jump trims or shifts hoop centering.</li>
+          </ul>
+          <p style="margin-bottom: 0;">
+            <strong>StitchHoop</strong> translates stitch geometry 100% locally inside your browser under a strict zero-upload policy (<span class="code-pill">connect-src 'none'</span>) &mdash; preserving exact needle coordinates without ever sending a single byte online.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: 4-Step Atelier Guide -->
+      <section class="guide-section">
+        <h2>How to Convert DST to PES Free on iPad, Chromebook, or Desktop</h2>
+        <p>Follow four quick steps at your sewing table &mdash; no Windows laptop or $1,000 software required:</p>
+
+        <div class="guide-steps">
+          <div class="guide-step-card">
+            <span class="guide-step-num">1</span>
+            <div class="guide-step-body">
+              <h3>Open StitchHoop &amp; Drop Your .DST or .JEF File</h3>
+              <p>Open the <a href="./index.html">StitchHoop Studio</a> in Safari or Chrome. Drop your <span class="code-pill">.dst</span> or <span class="code-pill">.jef</span> file onto the import zone (or tap to pick from iPad Files / Google Drive). Stitches decode instantaneously on your device.</p>
             </div>
-            <a href="./index.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem;">Launch Free Studio Converter</a>
-          </div>
-        </header>
-
-        <section class="seo-section">
-          <h2>Why Converting DST to PES is More Than Just Renaming</h2>
-          <p>
-            Many embroidery crafters download professional designs or digitizing files from Etsy, embroidery digitizers, or commercial embroidery libraries only to find they are in Tajima <strong>.DST</strong> format. When trying to load a .DST directly on a Brother home embroidery machine (like the Brother PE800 or SE1900), problems arise:
-          </p>
-          <ul>
-            <li><strong>Tajima .DST has NO color palette:</strong> Commercial Tajima multi-needle machines rely on the machine operator manually threading physical needles 1 through 15. The .DST binary standard only encodes raw 3-byte ternary delta coordinates and generic <span class="code-pill">STOP</span> codes &mdash; it contains <em>zero color names or RGB values</em>.</li>
-            <li><strong>Brother .PES requires an explicit PEC header:</strong> Brother machines expect a 38-byte PEC metadata header containing specific thread color palette indices from the Brother thread catalog, plus a 512-byte graphic thumbnail preview.</li>
-            <li><strong>Generic online file converters fail:</strong> Typical cloud file converters treat embroidery files like generic images or archives, assigning arbitrary neon colors, stripping jump stitches, or clipping hoop boundaries.</li>
-            <li><strong>Cloud privacy concerns:</strong> Uploading paid, licensed embroidery patterns or custom customer monograms to unknown cloud servers violates client confidentiality and puts your digital assets at risk.</li>
-          </ul>
-          <p>
-            <strong>StitchHoop</strong> was engineered from the ground up to solve this: a clean-room, lossless binary parser and stitch compiler that runs entirely on your device with a strict Content Security Policy (<span class="code-pill">connect-src 'none';</span>).
-          </p>
-        </section>
-
-        <section class="seo-section">
-          <h2>How to Convert DST to PES Online Free on iPad, Chromebook, or PC</h2>
-          <p>
-            Follow these four easy steps to convert your Tajima .DST file into a fully compatible Brother .PES file:
-          </p>
-
-          <div class="step-card">
-            <h3><span class="step-num">1</span> Open StitchHoop &amp; Drop Your .DST File</h3>
-            <p>
-              Navigate to the <a href="./index.html" style="font-weight: 700; color: var(--primary);">StitchHoop Studio App</a> in Safari or Chrome. Drag and drop your <span class="code-pill">.dst</span> file into the canvas, or tap <strong>Upload File</strong>. StitchHoop decodes the ternary delta bytes instantly in local memory.
-            </p>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">2</span> Inspect Realistic Stitch Simulation &amp; Hoop Size</h3>
-            <p>
-              Select your machine's hoop size &mdash; such as <strong>100&times;100 mm (4&times;4)</strong>, <strong>130&times;180 mm (5&times;7)</strong>, or <strong>160&times;260 mm (6&times;10)</strong>. StitchHoop renders every stitch with realistic thread simulation, centering your design automatically.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">2</span>
+            <div class="guide-step-body">
+              <h3>Check Your Hoop Size &amp; 3D Stitch Preview</h3>
+              <p>Pick your machine's physical hoop &mdash; <strong>4&times;4&Prime; (100&times;100 mm)</strong>, <strong>5&times;7&Prime; (130&times;180 mm)</strong>, or <strong>6&times;10&Prime; (160&times;260 mm)</strong>. Watch the live 3D rayon thread simulation and check the sage <strong>Fits Hoop &check;</strong> status badge and needle-break density heatmap.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">3</span> Assign Vibrant Thread Colors &amp; Sort Blocks</h3>
-            <p>
-              Because .DST files only specify color stop points, StitchHoop gives you interactive color controls to assign Brother palette shades to each stitch block. You can also run the built-in <strong>Overlap-Safe Color Sorter</strong> to eliminate redundant thread changes without risking visual collisions.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">3</span>
+            <div class="guide-step-body">
+              <h3>Review Brother Thread Stops &amp; Optional Satin Monogram</h3>
+              <p>Open the <strong>Colors &amp; Export</strong> tab to inspect mapped Brother thread codes (and download a free printable PDF thread sheet). Want to personalize a baby blanket or tote? Add a raised zigzag satin name or run the <strong>Overlap-Safe Color Sorter</strong>.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">4</span> Export Verified .PES for Your Brother Machine</h3>
-            <p>
-              Click <strong>Export .PES</strong>. StitchHoop synthesizes a clean, conservative Brother v1/PEC binary with complete color indices and thumbnail metadata. Save it directly to your USB thumb drive or transfer it via AirDrop / Google Drive to your machine.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">4</span>
+            <div class="guide-step-body">
+              <h3>Export Verified Brother .PES Straight to USB or Artspira</h3>
+              <p>Tap <strong>.PES</strong> to write a clean Brother v1/PEC binary directly into your local Downloads or iPad Files folder. Copy onto your USB flash drive or open in Brother Artspira to stitch immediately.</p>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="seo-section">
-          <h2>Convert Janome .JEF to Brother .PES on iPad &amp; Chromebook</h2>
-          <p>
-            Have you purchased a stunning Janome <strong>.JEF</strong> design that you want to stitch on a Brother or Baby Lock machine?
-          </p>
-          <p>
-            StitchHoop handles cross-format conversion between <strong>.PES &harr; .DST &harr; .JEF</strong> seamlessly. Unlike legacy desktop programs (Embrilliance Essentials, Hatch, Wilcom) that require Windows or macOS and cost hundreds of dollars, StitchHoop runs flawlessly on:
-          </p>
-          <ul>
-            <li><strong>Apple iPad &amp; iPad Pro</strong> via Safari (touch-friendly gestures, Apple Pencil precision).</li>
-            <li><strong>Google Chromebooks</strong> via ChromeOS browser (no Linux Crostini container needed).</li>
-            <li><strong>MacBooks &amp; Windows PCs</strong> in Chrome, Edge, Safari, or Firefox without any installation.</li>
-          </ul>
-        </section>
-
-        <section class="seo-section">
-          <h2>Feature Comparison: StitchHoop vs. Other Converters</h2>
-          <table class="comparison-table" aria-label="Feature comparison between StitchHoop and alternative converters">
+      <!-- Section 3: Responsive Comparison Table (modern-web-guidance responsive-table) -->
+      <section class="guide-section">
+        <h2>Converter Comparison: StitchHoop vs. Cloud Tools &amp; Desktop Suites</h2>
+        <div tabindex="0" role="region" aria-labelledby="dst-compare-caption" class="table-wrapper">
+          <table class="atelier-table" style="--col-2: 'StitchHoop'; --col-3: 'Cloud Converters'; --col-4: 'Desktop Software ($159–$1,000)';">
+            <caption id="dst-compare-caption">Feature and privacy comparison for converting Tajima .DST and Janome .JEF files to Brother .PES</caption>
             <thead>
               <tr>
-                <th>Feature</th>
-                <th>StitchHoop</th>
-                <th>Free Cloud Converters</th>
-                <th>Desktop Software ($159-$1,000)</th>
+                <th scope="col">Capability</th>
+                <th scope="col" class="col-sh">StitchHoop Atelier</th>
+                <th scope="col">Free Cloud Converters</th>
+                <th scope="col">Desktop Suites ($159&ndash;$1,000)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>100% In-Browser Privacy</strong></td>
-                <td>&check; Zero upload (connect-src 'none')</td>
-                <td>&cross; Files uploaded to cloud</td>
-                <td>&check; Local desktop app</td>
+                <th scope="row">100% On-Device Privacy</th>
+                <td class="col-sh"><span class="cell-ok">&check; Zero upload</span> (offline local engine)</td>
+                <td><span class="cell-no">&times; Cloud upload</span> required</td>
+                <td><span class="cell-ok">&check; Local</span> desktop install</td>
               </tr>
               <tr>
-                <td><strong>Runs on iPad &amp; Chromebook</strong></td>
-                <td>&check; Native touch &amp; browser UI</td>
-                <td>&check; Browser-based</td>
-                <td>&cross; Windows/Mac desktop only</td>
+                <th scope="row">iPad &amp; Chromebook Native</th>
+                <td class="col-sh"><span class="cell-ok">&check; Full touch studio</span> in Safari &amp; Chrome</td>
+                <td><span class="cell-ok">&check; Basic web form</span></td>
+                <td><span class="cell-no">&times; Windows / Mac only</span></td>
               </tr>
               <tr>
-                <td><strong>Interactive Stitch Viewer</strong></td>
-                <td>&check; Realistic vector rendering</td>
-                <td>&cross; Blind conversion, no preview</td>
-                <td>&check; Rich visual editor</td>
+                <th scope="row">3D Thread &amp; Hoop Boundary Check</th>
+                <td class="col-sh"><span class="cell-ok">&check; Glossy 3D preview</span> + 4&times;4&Prime; / 5&times;7&Prime; / 6&times;10&Prime;</td>
+                <td><span class="cell-no">&times; Blind conversion</span> (no preview)</td>
+                <td><span class="cell-ok">&check; Visual workspace</span></td>
               </tr>
               <tr>
-                <td><strong>Color Palette Assignment</strong></td>
-                <td>&check; Built-in Brother color maps</td>
-                <td>&cross; Random or missing colors</td>
-                <td>&check; Full color manager</td>
+                <th scope="row">Brother PEC Palette &amp; PDF Sheet</th>
+                <td class="col-sh"><span class="cell-ok">&check; Brother / Janome codes</span> + Free PDF chart</td>
+                <td><span class="cell-no">&times; Random neon colors</span></td>
+                <td><span class="cell-ok">&check; Color manager</span></td>
               </tr>
               <tr>
-                <td><strong>Satin Lettering &amp; Text Arcs</strong></td>
-                <td>&check; 5 parametric zigzag satin fonts</td>
-                <td>&cross; None</td>
-                <td>&check; Built-in fonts</td>
+                <th scope="row">Raised Satin Monograms</th>
+                <td class="col-sh"><span class="cell-ok">&check; 5 satin fonts</span> with underlay &amp; arc</td>
+                <td><span class="cell-no">&times; None</span></td>
+                <td><span class="cell-ok">&check; Included</span></td>
               </tr>
               <tr>
-                <td><strong>Price / Licensing</strong></td>
-                <td>Free tier / $7 Weekend or $19 Lifetime</td>
-                <td>Ad-supported or file size limits</td>
-                <td>$159 to $1,099 expensive upfront</td>
+                <th scope="row">Pricing Model</th>
+                <td class="col-sh"><strong>Free converter forever</strong> &middot; $7 Weekend / $19 Lifetime Pro</td>
+                <td>Ads, watermarks &amp; daily file caps</td>
+                <td>$159 to $1,099 upfront or monthly fees</td>
               </tr>
             </tbody>
           </table>
-        </section>
+        </div>
+      </section>
 
-        <section class="seo-section">
-          <h2>Supported Brother &amp; Baby Lock Machines</h2>
-          <p>
-            Every .PES file exported by StitchHoop uses the robust Brother v1 specification with a full PEC color table, tested and compatible with:
-          </p>
-          <ul>
-            <li><strong>Brother Single-Needle:</strong> PE535, PE540D, PE550D, PE770, PE800, PE900, Skitch PP1.</li>
-            <li><strong>Brother Sewing &amp; Embroidery Combos:</strong> SE600, SE625, SE700, SE1900, SE2000, LB5000, Innov-is NS1750D, NQ1700E.</li>
-            <li><strong>Baby Lock Machines:</strong> Flare, Vesta, Pathfinder, Meridian, Altair, Alliance, Accord.</li>
-            <li><strong>Multi-Needle Commercial:</strong> Tajima, Ricoma, Barudan, Happy Japan (export as .DST).</li>
-          </ul>
-        </section>
-
-        <section class="seo-section">
-          <h2>Frequently Asked Questions</h2>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Is this DST to PES converter completely free to use?</h3>
-            <p class="faq-a">
-              Yes. You can upload, inspect, simulate, convert, and export your embroidery files completely free of charge. Advanced studio features &mdash; such as multi-file merging, real-time stitch density heatmaps, and printable PDF thread production sheets &mdash; are available with an affordable, non-recurring $7 Weekend Pass or $19 Lifetime Pass.
-            </p>
+      <!-- Section 4: Supported Machines Grid (Matches Main Studio CI) -->
+      <section class="guide-section">
+        <h2>Verified Machine &amp; Format Compatibility</h2>
+        <div class="machine-grid">
+          <div class="machine-card">
+            <span class="machine-tag tag-pes">.PES / .PEC</span>
+            <strong>Brother &amp; Baby Lock</strong>
+            <p>PE535, PE540D, SE600, SE700, PE800, PE900, SE1900, SE2000, Skitch PP1, Flare, Vesta, Accord</p>
           </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Will converting DST to PES change my stitch quality?</h3>
-            <p class="faq-a">
-              No. StitchHoop performs an exact, lossless binary translation of stitch coordinates. The needle penetrations, jump stitches, and trims from your .DST file are preserved coordinate-for-coordinate when compiled into the .PES container.
-            </p>
+          <div class="machine-card">
+            <span class="machine-tag tag-dst">.DST</span>
+            <strong>Tajima &amp; Commercial</strong>
+            <p>Lossless ternary delta reader &amp; writer for Tajima, Ricoma, Barudan, Happy Japan, and Melco</p>
           </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Why does my Tajima .DST file have black or strange colors?</h3>
-            <p class="faq-a">
-              The Tajima .DST file format was developed in the 1980s for commercial multi-needle machines and does not store color data &mdash; only stop commands for needle changes. StitchHoop identifies these color change stops and lets you assign accurate Brother thread colors before exporting to .PES.
-            </p>
+          <div class="machine-card">
+            <span class="machine-tag tag-jef">.JEF</span>
+            <strong>Janome &amp; Elna</strong>
+            <p>Memory Craft 400E, 500E, 550E, Skyline S9, Atelier 9, eXpressive 830, MB-4S &amp; MB-7</p>
           </div>
+        </div>
+      </section>
 
-          <div class="faq-item">
-            <h3 class="faq-q">Can I convert JEF to PES on an iPad without a laptop?</h3>
-            <p class="faq-a">
-              Absolutely. StitchHoop works directly in Safari on iPadOS. You can open files from your iPad's Files app, iCloud Drive, or USB-C flash drive, convert them to .PES, and save them straight to your machine's thumb drive.
-            </p>
-          </div>
+      <!-- Section 5: Accessible Native Accordion FAQ -->
+      <section class="guide-section" aria-labelledby="dst-faq-heading">
+        <h2 id="dst-faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list" style="max-width: none;">
+          <details class="faq-item">
+            <summary class="faq-question">Is converting DST or JEF to PES completely free?</summary>
+            <div class="faq-answer">
+              <p><strong>Yes.</strong> Opening, inspecting in 3D, checking hoop fit and density, downloading a printable PDF thread chart, and converting single files between <code>.PES</code>, <code>.DST</code>, and <code>.JEF</code> is 100% free forever with no account required. Optional Pro editing tools (multi-file merge, raised satin lettering, overlap-safe color sorting, basting box) are available via a one-time $7 Weekend Pass or $19 Lifetime license.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Will converting DST to PES alter my stitch coordinates or quality?</summary>
+            <div class="faq-answer">
+              <p>No. StitchHoop performs an exact, lossless coordinate translation. Every needle penetration, jump stitch, and color stop is preserved accurately when packaged into the Brother v1 <code>.PES</code> container.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Why do Tajima .DST files open without original thread colors?</summary>
+            <div class="faq-answer">
+              <p>The commercial <code>.DST</code> specification only stores stitch moves and color-stop breaks &mdash; never RGB color values. StitchHoop automatically separates every stop cleanly and maps stops to authentic Brother and Janome thread equivalents on export.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Can I convert files on my iPad without owning a Windows laptop?</summary>
+            <div class="faq-answer">
+              <p>Yes! StitchHoop runs natively in iPad Safari. Open your downloaded Etsy ZIP folder in the iPad Files app, import the <code>.DST</code> or <code>.JEF</code> into StitchHoop, export <code>.PES</code>, and save directly to a USB-C thumb drive or open in Brother Artspira.</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
-          <div class="faq-item">
-            <h3 class="faq-q">How does the Gumroad Pro license work?</h3>
-            <p class="faq-a">
-              StitchHoop is proud to be 100% anti-subscription. You can choose a <strong>$7 Weekend Pass</strong> (7 days of full Pro power for holiday or gift projects) or a <strong>$19 Lifetime Personal Pass</strong> (pay once, keep forever). Your key activates instantly offline using Ed25519 cryptography with zero phone-home calls.
-            </p>
-          </div>
-        </section>
+      <!-- Bottom Atelier Conversion Banner -->
+      <section class="guide-bottom-cta">
+        <h2>Ready to Convert Your Embroidery Files Offline?</h2>
+        <p>Open the StitchHoop Craft Atelier right in your browser &mdash; zero uploads, zero subscriptions, ready for your Brother, Skitch, or Janome machine.</p>
+        <div class="guide-cta-actions">
+          <a href="./index.html" class="btn btn-primary">Launch Free Converter Studio &rarr;</a>
+          <a href="https://santorocapital.gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Unlock Lifetime Pro ($19)</a>
+        </div>
+      </section>
+    </article>
+  </main>
 
-        <section class="seo-section" style="text-align: center; margin-top: 50px;">
-          <h2>Ready to Convert Your Embroidery Files?</h2>
-          <p class="muted" style="max-width: 600px; margin: 0 auto 24px;">
-            Open the free StitchHoop Studio now. No account creation, no cookies, no cloud uploads.
-          </p>
-          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-            <a href="./index.html" class="btn btn-primary" style="padding: 12px 28px; font-size: 1.05rem;">Launch Free Converter Studio</a>
-            <a href="https://santorocapital.gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 12px 24px; font-size: 1.05rem;">Get Lifetime Pass via Gumroad ($19)</a>
-          </div>
-        </section>
-      </article>
-    </main>
-
-    <footer class="app-footer" style="margin-top: 60px;">
-      <div class="footer-container">
-        <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Stickstudio</p>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="./index.html" class="footer-link">Studio App</a>
-          <a href="./merge-pes-dst-jef-ipad-chromebook.html" class="footer-link">Guide: Merging on iPad &amp; Chromebook</a>
-          <a href="https://santoro-capital-ug.github.io/stitchhoop/sitemap.xml" class="footer-link">Sitemap</a>
-        </nav>
-      </div>
-    </footer>
-  </div>
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Embroidery Studio for iPad, Chromebook, Mac &amp; PC</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./index.html" class="footer-link">Studio App</a>
+        <a href="./merge-pes-dst-jef-ipad-chromebook.html" class="footer-link">Guide: Merging .PES, .DST &amp; .JEF on iPad &amp; Chromebook</a>
+        <a href="./sitemap.xml" class="footer-link">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

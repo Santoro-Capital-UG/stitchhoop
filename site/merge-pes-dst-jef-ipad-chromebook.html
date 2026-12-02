@@ -1,371 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>How to Merge .PES, .DST &amp; .JEF Files on iPad &amp; Chromebook | StitchHoop</title>
-  <meta name="description" content="Merge Brother .PES, Tajima .DST, and Janome .JEF machine embroidery files directly on your iPad, Chromebook, Mac, or PC. Free browser-based studio with zero cloud uploads, genuine satin lettering, and overlap-safe color sorting.">
+  <meta name="description" content="Merge Brother .PES, Tajima .DST, and Janome .JEF machine embroidery files directly on your iPad, Chromebook, Mac, or PC. Zero-upload browser embroidery studio with raised satin lettering and overlap-safe color sorting.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://santoro-capital-ug.github.io/stitchhoop/merge-pes-dst-jef-ipad-chromebook.html">
 
   <!-- Strict Zero-Upload Content Security Policy (connect-src 'none'; Zero CDN) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';">
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='16' stroke='%23D4A373' stroke-width='2.8'/%3E%3Crect x='17.5' y='1' width='5' height='3.5' rx='1' fill='%23C48422'/%3E%3Ccircle cx='20' cy='20' r='14.5' fill='%23F5F2EA'/%3E%3Cpath d='M25 14.5 C25 11.5,15.5 11.5,15.5 15.5 C15.5 19.5,25 19.5,25 24 C25 28,15 28,15 24.5' stroke='%237A2E4D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
-  <style>
-    .seo-page-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
-    .seo-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-    }
-    .seo-hero {
-      margin-bottom: 36px;
-    }
-    .seo-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .seo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .seo-badge-accent {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .seo-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 16px;
-    }
-    .seo-subtitle {
-      font-size: 1.15rem;
-      line-height: 1.55;
-      color: var(--muted);
-      margin: 0 0 24px;
-    }
-    .seo-cta-box {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      margin: 28px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .seo-cta-text h3 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-    }
-    .seo-cta-text p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .seo-section {
-      margin: 40px 0;
-    }
-    .seo-section h2 {
-      font-size: 1.6rem;
-      margin: 0 0 16px;
-      letter-spacing: -0.01em;
-    }
-    .seo-section p, .seo-section li {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text);
-    }
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.95rem;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      text-align: left;
-    }
-    .comparison-table th {
-      background: var(--bg-card);
-      font-weight: 700;
-    }
-    .comparison-table tr:nth-child(even) {
-      background: rgba(125, 125, 125, 0.04);
-    }
-    .step-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      margin-bottom: 16px;
-    }
-    .step-num {
-      display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      font-weight: 800;
-      font-size: 13px;
-      margin-right: 8px;
-    }
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-      padding: 18px 0;
-    }
-    .faq-item:first-of-type {
-      border-top: 1px solid var(--border);
-    }
-    .faq-q {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 0 0 8px;
-    }
-    .faq-a {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-  </style>
 </head>
 <body>
-  <div class="seo-page-container">
-    <header class="seo-header-bar">
-      <div class="brand">
-        <svg class="logo-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2"/>
-          <ellipse cx="16" cy="16" rx="9" ry="12" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M16 6v20M8 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <a class="skip-link" href="#guide-main">Skip to iPad &amp; Chromebook merge guide</a>
+
+  <!-- Single-Row Craft Atelier Topbar (100% CI Match) -->
+  <header class="topbar" role="banner">
+    <a href="./index.html" class="brand-group" style="text-decoration: none;">
+      <div class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-label="StitchHoop Logo">
+          <circle cx="20" cy="20" r="16" stroke="#D4A373" stroke-width="2.5" />
+          <rect x="17.5" y="1" width="5" height="3.5" rx="1" fill="#C48422" />
+          <line x1="16" y1="2.75" x2="24" y2="2.75" stroke="#9A6517" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="14.5" fill="#F5F2EA" />
+          <path d="M25 14.5 C25 11.5, 15.5 11.5, 15.5 15.5 C15.5 19.5, 25 19.5, 25 24 C25 28, 15 28, 15 24.5"
+                stroke="#7A2E4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="12" y1="28" x2="28" y2="12" stroke="#2B2529" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.5 2.5" />
+          <circle cx="20" cy="19.5" r="1.5" fill="#C48422" />
         </svg>
-        <span class="brand-name" style="font-size: 1.3rem;">StitchHoop</span>
       </div>
+      <div>
+        <span class="brand-title" style="display: block;">StitchHoop</span>
+        <p class="brand-sub">Browser Embroidery Studio for iPad &amp; Chromebook</p>
+      </div>
+    </a>
+
+    <div class="trust-pill" title="Enforced by strict Content-Security-Policy (connect-src 'none'): zero files ever leave your device.">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>100% On-Device · Zero Upload</span>
+    </div>
+
+    <nav class="guide-topbar-links" aria-label="Primary guide navigation">
+      <a href="./convert-dst-to-pes-online-free.html" class="guide-nav-link">DST to PES Guide</a>
       <a href="./index.html" class="btn btn-primary">Open Studio App &rarr;</a>
-    </header>
+    </nav>
+  </header>
 
-    <main>
-      <article>
-        <header class="seo-hero">
-          <div class="seo-badge-row">
-            <span class="seo-badge seo-badge-accent">iPad &amp; Chromebook Guide</span>
-            <span class="seo-badge">Brother .PES &middot; Tajima .DST &middot; Janome .JEF</span>
-            <span class="seo-badge">100% Local &middot; Zero Cloud Upload</span>
-          </div>
-          <h1 class="seo-title">How to Merge .PES, .DST &amp; .JEF Embroidery Files on iPad &amp; Chromebook</h1>
-          <p class="seo-subtitle">
-            Tired of hauling out a slow Windows laptop just to combine an Etsy embroidery frame with a name monogram? Here is how to merge files, set real satin lettering, and sort colors directly on your tablet or Chromebook without installing heavy desktop software.
-          </p>
-          <div class="seo-cta-box">
-            <div class="seo-cta-text">
-              <h3>Start Merging Free Right Now</h3>
-              <p>No account required. Instant offline WebCrypto engine in Safari &amp; Chrome.</p>
-            </div>
-            <a href="./index.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem;">Launch StitchHoop Free</a>
-          </div>
-        </header>
+  <main id="guide-main" class="guide-shell">
+    <article>
+      <!-- Craft Atelier Hero Card -->
+      <header class="guide-hero">
+        <div class="guide-badge-row">
+          <span class="guide-pill guide-pill-berry">iPad &amp; Chromebook Guide</span>
+          <span class="guide-pill"><span class="fmt-tag fmt-pes">.PES</span> <span class="fmt-tag fmt-dst">.DST</span> <span class="fmt-tag fmt-jef">.JEF</span></span>
+          <span class="guide-pill guide-pill-sage">100% On-Device &middot; Zero Upload</span>
+        </div>
 
-        <section class="seo-section">
-          <h2>The iPad &amp; Chromebook Embroidery Gap</h2>
-          <p>
-            If you own an embroidery machine like the <strong>Brother PE800, PE900, SE700, Skitch PP1, Janome Memory Craft, or Baby Lock</strong>, you have likely run into the tablet dilemma:
+        <h1 class="guide-title">How to Merge <span class="accent-word">.PES, .DST &amp; .JEF</span> Embroidery Files on iPad &amp; Chromebook</h1>
+        <p class="guide-subtitle">
+          Skip dragging out a bulky Windows laptop just to pair a floral wreath with a baby's name monogram. Combine multiple embroidery files, add true raised zigzag satin lettering, and sort thread colors right on your iPad or Chromebook &mdash; completely offline.
+        </p>
+
+        <div class="guide-cta-band">
+          <div>
+            <h2>Combine Wreaths, Motifs &amp; Satin Names Visually</h2>
+            <p>Touch-friendly wooden hoop canvas in Safari &amp; Chrome. Zero subscriptions, zero account sign-ups.</p>
+          </div>
+          <div class="guide-cta-actions">
+            <a href="./index.html?demo=1" class="btn btn-primary">✨ Open Live Wreath + Monogram Demo</a>
+            <a href="./index.html" class="btn btn-secondary">Launch Studio &rarr;</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Section 1: The Tablet Embroidery Gap -->
+      <section class="guide-section">
+        <h2>Why Makers Needed a True iPad &amp; Chromebook Embroidery Studio</h2>
+        <div class="guide-card">
+          <p style="margin-top: 0;">
+            Whether you embroider baby onesies on a <strong>Brother PE535, SE600, SE700, or Skitch PP1</strong>, monogram bridal towels on a <strong>PE800/PE900</strong>, or run a small shop on a <strong>Janome Memory Craft</strong>, traditional tools leave tablet makers stranded:
           </p>
           <ul>
-            <li><strong>Embrilliance Essentials &amp; Hatch</strong> are powerful desktop programs, but they cost $159 to $1,099 and simply do not install or run on iPadOS or ChromeOS.</li>
-            <li><strong>Brother Artspira+</strong> locks basic features behind a $12.99/month subscription and restricts multi-file canvas arrangement.</li>
-            <li><strong>Older free tools</strong> like Wilcom TrueSizer Desktop and Wings My Editor have been discontinued or replaced by cloud services requiring file uploads.</li>
-            <li><strong>Cloud converters</strong> expose your purchased embroidery art to third-party servers and add unwanted lag.</li>
+            <li><strong>Desktop suites ($159&ndash;$1,099):</strong> Legacy apps like Embrilliance Essentials and Hatch only install on Windows or macOS &mdash; never iPadOS or ChromeOS.</li>
+            <li><strong>Subscription mobile apps:</strong> Brother Artspira+ locks basic canvas features behind a $12.99/month subscription and requires cloud syncing.</li>
+            <li><strong>Cloud upload websites:</strong> Free web tools upload your purchased embroidery files to remote servers and cannot layer multiple designs or generate real raised satin fonts.</li>
           </ul>
-          <p>
-            <strong>StitchHoop</strong> solves this by running a clean-room binary parser and stitch compiler directly inside your browser. No files leave your device, enforced by a strict Content-Security-Policy (<code>connect-src 'none';</code>).
+          <p style="margin-bottom: 0;">
+            <strong>StitchHoop</strong> brings an artisanal embroidery workbench straight into Safari and Chrome &mdash; running 100% locally on your device (<span class="code-pill">connect-src 'none'</span>) so your designs stay private even on airplane mode.
           </p>
-        </section>
+        </div>
+      </section>
 
-        <section class="seo-section">
-          <h2>Feature Comparison at a Glance</h2>
-          <table class="comparison-table" aria-label="Feature comparison between StitchHoop and legacy embroidery software">
+      <!-- Section 2: Responsive Comparison Table (modern-web-guidance responsive-table) -->
+      <section class="guide-section">
+        <h2>Studio Comparison at a Glance</h2>
+        <div tabindex="0" role="region" aria-labelledby="merge-compare-caption" class="table-wrapper">
+          <table class="atelier-table" style="--col-2: 'StitchHoop'; --col-3: 'Embrilliance Essentials'; --col-4: 'Brother Artspira+';">
+            <caption id="merge-compare-caption">Comparison of StitchHoop against Embrilliance Essentials and Brother Artspira+ for iPad and Chromebook embroidery makers</caption>
             <thead>
               <tr>
-                <th>Feature</th>
-                <th>StitchHoop</th>
-                <th>Embrilliance Essentials</th>
-                <th>Brother Artspira+</th>
+                <th scope="col">Feature</th>
+                <th scope="col" class="col-sh">StitchHoop Atelier</th>
+                <th scope="col">Embrilliance Essentials</th>
+                <th scope="col">Brother Artspira+</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Runs on iPad &amp; Chromebook</strong></td>
-                <td>&check; Yes (Safari &amp; Chrome)</td>
-                <td>&cross; No (Mac/Win desktop only)</td>
-                <td>&check; Yes (iOS/Android only)</td>
+                <th scope="row">Works on iPad &amp; Chromebook</th>
+                <td class="col-sh"><span class="cell-ok">&check; Native touch studio</span> (Safari &amp; Chrome)</td>
+                <td><span class="cell-no">&times; Desktop only</span> (Mac / Windows)</td>
+                <td><span class="cell-ok">&check; Mobile app</span> (no Chromebook)</td>
               </tr>
               <tr>
-                <td><strong>Pricing Model</strong></td>
-                <td>Anti-Abo: Free tier / $7 or $19 once</td>
-                <td>$159 one-time desktop purchase</td>
-                <td>$12.99/month recurring subscription</td>
+                <th scope="row">Pricing Model</th>
+                <td class="col-sh"><strong>Free viewer/converter</strong> &middot; $7 Weekend / $19 Lifetime</td>
+                <td>$159 upfront desktop license</td>
+                <td>$12.99 / month recurring subscription</td>
               </tr>
               <tr>
-                <td><strong>Cloud Upload Requirement</strong></td>
-                <td>Zero (100% offline local processing)</td>
-                <td>Zero (Desktop local)</td>
-                <td>Required (Brother cloud sync)</td>
+                <th scope="row">Cloud Upload Privacy</th>
+                <td class="col-sh"><span class="cell-ok">&check; Zero upload</span> (100% offline local)</td>
+                <td><span class="cell-ok">&check; Local</span> desktop files</td>
+                <td><span class="cell-no">&times; Cloud account</span> sync required</td>
               </tr>
               <tr>
-                <td><strong>Multi-Format Merging</strong></td>
-                <td>&check; Mix .PES, .DST &amp; .JEF in one hoop</td>
-                <td>&check; Yes (Desktop)</td>
-                <td>Limited (PES ecosystem)</td>
+                <th scope="row">Mix .PES, .DST &amp; .JEF in One Hoop</th>
+                <td class="col-sh"><span class="cell-ok">&check; Seamless multi-format merge</span></td>
+                <td><span class="cell-ok">&check; Yes</span> (desktop)</td>
+                <td>Limited to Brother ecosystem</td>
               </tr>
               <tr>
-                <td><strong>Overlap-Safe Color Sorter</strong></td>
-                <td>&check; Built-in DAG dependency check</td>
-                <td>&check; Yes</td>
-                <td>Basic</td>
+                <th scope="row">Overlap-Safe Color Sorting</th>
+                <td class="col-sh"><span class="cell-ok">&check; Protects top layer order</span> automatically</td>
+                <td><span class="cell-ok">&check; Yes</span></td>
+                <td>Basic ordering</td>
               </tr>
               <tr>
-                <td><strong>5 Parametric Satin Fonts</strong></td>
-                <td>&check; Genuine zigzag satin columns</td>
-                <td>&check; Yes</td>
-                <td>Limited styles</td>
+                <th scope="row">Raised Zigzag Satin Fonts</th>
+                <td class="col-sh"><span class="cell-ok">&check; 5 built-in fonts</span> + underlay &amp; curved arcs</td>
+                <td><span class="cell-ok">&check; Built-in + BX fonts</span></td>
+                <td>Subscription-gated font library</td>
               </tr>
             </tbody>
           </table>
-        </section>
+        </div>
+      </section>
 
-        <section class="seo-section">
-          <h2>Step-by-Step: Merging Designs in StitchHoop</h2>
+      <!-- Section 3: 5-Step Merge Walkthrough -->
+      <section class="guide-section">
+        <h2>Step-by-Step: Combining Designs &amp; Monograms in StitchHoop</h2>
 
-          <div class="step-card">
-            <h3><span class="step-num">1</span> Choose Your Machine Hoop</h3>
-            <p>
-              Open <a href="./index.html">StitchHoop Studio</a>. Select your target hoop from the selector: <strong>4&times;4&Prime; (100&times;100 mm)</strong> for Brother SE600/SE700, <strong>5&times;7&Prime; (130&times;180 mm)</strong> for Brother PE800/PE900, or <strong>6&times;10&Prime; (160&times;260 mm)</strong> for larger garments. The canvas displays an accurate millimeter grid and real-time bounding boundary.
-            </p>
+        <div class="guide-steps">
+          <div class="guide-step-card">
+            <span class="guide-step-num">1</span>
+            <div class="guide-step-body">
+              <h3>Select Your Physical Machine Hoop</h3>
+              <p>Open <a href="./index.html">StitchHoop Studio</a> and tap your hoop size at the top of the canvas: <strong>4&times;4&Prime; (100&times;100 mm)</strong> for Brother PE535/SE600/Skitch PP1, <strong>5&times;7&Prime; (130&times;180 mm)</strong> for PE800/PE900, or <strong>6&times;10&Prime; (160&times;260 mm)</strong> for larger jacket backs. Live boundary checks warn instantly if a stitch crosses your hoop margin.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">2</span> Import Your Files (.PES, .DST, .JEF)</h3>
-            <p>
-              Drag &amp; drop your embroidery files or tap &ldquo;Import Embroidery File&rdquo; from your iPad Files app or Google Drive. You can mix and match formats effortlessly &mdash; for example, import a vintage floral frame in .DST and combine it with a monogram in .PES.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">2</span>
+            <div class="guide-step-body">
+              <h3>Import &amp; Layer Multiple .PES, .DST, or .JEF Files</h3>
+              <p>Keep <strong>Merge onto canvas</strong> checked and tap the stitched upload zone to pick files from your iPad Files app or Chromebook Drive. Drag layers directly inside the wooden hoop with your finger or Apple Pencil, rotate, flip, or undo freely with <span class="code-pill">Ctrl/Cmd+Z</span>.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">3</span> Add Names with Real Satin Stitch Fonts</h3>
-            <p>
-              Switch to the <em>Satin Lettering</em> tab. Type your desired name or monogram, choose from 5 embedded parametric satin fonts (Classic Block, Heirloom Serif, Ribbon Script, Playful Rounded, or Art Deco), and adjust density, pull compensation, or text curve/arc. These produce true zigzag needle swings with automatic underlay stitches &mdash; not hollow contour outlines.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">3</span>
+            <div class="guide-step-body">
+              <h3>Add Raised Satin Lettering or 1-Click Monogram Presets</h3>
+              <p>In the <strong>Satin Text</strong> tab, tap a 1-click preset like <em>3-Letter Monogram</em> or <em>Arched Wreath Name</em>, or type any custom name across 5 built-in raised satin fonts with automatic underlay, pull compensation, and curved text arcs.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">4</span> Apply Overlap-Safe Color Sort</h3>
-            <p>
-              Click &ldquo;Overlap-Safe Color Sort&rdquo;. StitchHoop's spatial DAG analyzer merges identical thread color stops across merged files, saving dozens of manual spool swaps. Crucially, the algorithm blocks any swap where a top design layer would accidentally end up under a background layer, preventing ruined garments.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">4</span>
+            <div class="guide-step-body">
+              <h3>Run Overlap-Safe Color Sort &amp; 1-Click Basting Box</h3>
+              <p>Switch to <strong>Pro Tools</strong> to merge non-overlapping same-color blocks (saving manual thread swaps without ever pulling background leaves over foreground lettering!) and add an easy-tear perimeter basting box to anchor floating towels.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <h3><span class="step-num">5</span> Export Directly to USB or Machine</h3>
-            <p>
-              Check the real-time Density Heatmap to verify no needle-break clusters exist. Then tap <strong>.PES</strong> (conservative Brother v1/PEC readable by all Brother/Baby Lock machines since 1995), <strong>.DST</strong> (Tajima standard for commercial machines), or <strong>.JEF</strong> (Janome). Save the file straight to your USB drive or AirDrop to your embroidery machine.
-            </p>
+          <div class="guide-step-card">
+            <span class="guide-step-num">5</span>
+            <div class="guide-step-body">
+              <h3>Simulate Needle Stitch-Out &amp; Export to USB</h3>
+              <p>Tap <strong>&blacktriangleright; Simulate</strong> to watch the silver needle head stitch your entire merged file, verify the <strong>Density Heatmap</strong> is free of needle-break clumps, and export clean <strong>.PES</strong>, <strong>.DST</strong>, or <strong>.JEF</strong> files straight to your USB drive or Brother Artspira.</p>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="seo-section">
-          <h2>Supported Embroidery Machines</h2>
-          <p>
-            StitchHoop produces conservative, industry-standard binary outputs thoroughly verified on:
-          </p>
-          <ul>
-            <li><strong>Brother:</strong> PE800, PE900, PE770, PE535, SE600, SE700, SE1900, Skitch PP1, Innov-is series.</li>
-            <li><strong>Janome:</strong> Memory Craft 400E, 500E, 550E, Skyline S9, MB-4S, MB-7.</li>
-            <li><strong>Baby Lock:</strong> Flare, Vesta, Pathfinder, Meridian, Altair, Alliance.</li>
-            <li><strong>Multi-Needle Commercials:</strong> Tajima, Ricoma, Barudan, Happy Japan, Melco (via .DST standard).</li>
-          </ul>
-        </section>
-
-        <section class="seo-section">
-          <h2>Frequently Asked Questions</h2>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Does StitchHoop send my embroidery files to a cloud server?</h3>
-            <p class="faq-a">
-              No. StitchHoop operates under a strict Content-Security-Policy (<code>connect-src 'none';</code>). All binary file decoding, stitching simulations, color sorting, and binary encoding happen purely inside your browser's local JavaScript execution engine.
-            </p>
+      <!-- Section 4: Supported Machines -->
+      <section class="guide-section">
+        <h2>Supported Embroidery Machines</h2>
+        <div class="machine-grid">
+          <div class="machine-card">
+            <span class="machine-tag tag-pes">.PES / .PEC</span>
+            <strong>Brother &amp; Baby Lock</strong>
+            <p>PE535, SE600, SE700, PE800, PE900, SE1900, Skitch PP1, Innov-is, Flare, Vesta, Accord</p>
           </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Can I use StitchHoop without an active internet connection?</h3>
-            <p class="faq-a">
-              Yes. Once loaded, StitchHoop does not require an active internet connection. All satin fonts, palettes, and sample templates are self-contained with zero CDN dependencies.
-            </p>
+          <div class="machine-card">
+            <span class="machine-tag tag-dst">.DST</span>
+            <strong>Tajima &amp; Multi-Needle</strong>
+            <p>Tajima, Ricoma, Barudan, Happy Japan, Melco &mdash; standard commercial stitch output</p>
           </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">How does the Gumroad Pro license work?</h3>
-            <p class="faq-a">
-              StitchHoop believes in anti-subscription software. You can choose a <strong>$7 Weekend Pass</strong> (7 days of full Pro access) for a specific holiday or gift project, or a <strong>$19 Lifetime Personal Pass</strong> (pay once, keep forever). Upon checkout on Gumroad, you immediately receive a cryptographic <code>SHPRO-...</code> key that activates instantly offline via WebCrypto Ed25519.
-            </p>
+          <div class="machine-card">
+            <span class="machine-tag tag-jef">.JEF</span>
+            <strong>Janome &amp; Elna</strong>
+            <p>Memory Craft 400E, 500E, 550E, Skyline S9, Atelier 9, eXpressive 830, MB-4S &amp; MB-7</p>
           </div>
+        </div>
+      </section>
 
-          <div class="faq-item">
-            <h3 class="faq-q">Can I resize my designs safely?</h3>
-            <p class="faq-a">
-              Because embroidery files consist of raw needle penetrations rather than vector outlines, extreme scaling can cause thread bunching or needle breaks. StitchHoop provides an honest, safe &plusmn;20% resizer with automatic micro-stitch filtering (&lt;0.35 mm) and real-time density warnings.
-            </p>
-          </div>
-        </section>
+      <!-- Section 5: Accessible Native Accordion FAQ -->
+      <section class="guide-section" aria-labelledby="merge-faq-heading">
+        <h2 id="merge-faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list" style="max-width: none;">
+          <details class="faq-item">
+            <summary class="faq-question">Does StitchHoop upload my merged embroidery files to a server?</summary>
+            <div class="faq-answer">
+              <p><strong>Never.</strong> StitchHoop enforces a strict browser Content Security Policy (<code>connect-src 'none'</code>). Decoding, satin stitch synthesis, overlap-safe sorting, and binary export all run 100% inside your local device memory.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Can I resize an embroidery motif without breaking needles?</summary>
+            <div class="faq-answer">
+              <p>Because stitch files store physical needle points rather than vector shapes, extreme resizing creates dense birdnests. StitchHoop includes a guarded <strong>&plusmn;20% Safe Resizer</strong> that automatically filters out dangerous micro-stitches under 0.35 mm and highlights any dense spots on the live heatmap.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do the $7 Weekend Pass and $19 Lifetime License work offline?</summary>
+            <div class="faq-answer">
+              <p>StitchHoop is strictly anti-subscription. Choose a <strong>$7 Weekend Pass</strong> (7 days of full editing for a gift project) or a <strong>$19 Lifetime Personal Pass</strong> (pay once, keep forever). Your signed <code>SHPRO-...</code> key verifies cryptographically inside your browser with zero phone-home checks.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Will StitchHoop work on a school or budget Chromebook without Linux?</summary>
+            <div class="faq-answer">
+              <p>Yes! StitchHoop runs directly in standard Chrome on any Chromebook &mdash; no Linux container, no Play Store install, and no admin permissions needed.</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
-        <section class="seo-section" style="text-align: center; margin-top: 50px;">
-          <h2>Ready to Merge Your Embroidery Files?</h2>
-          <p class="muted" style="max-width: 600px; margin: 0 auto 24px;">
-            Open StitchHoop now on your iPad, Chromebook, Mac, or PC. No installation, no credit card required to view and convert.
-          </p>
-          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-            <a href="./index.html" class="btn btn-primary" style="padding: 12px 28px; font-size: 1.05rem;">Launch StitchHoop Free Studio</a>
-            <a href="https://santorocapital.gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 12px 24px; font-size: 1.05rem;">Get Lifetime Pass via Gumroad ($19)</a>
-          </div>
-        </section>
-      </article>
-    </main>
+      <!-- Bottom Atelier CTA -->
+      <section class="guide-bottom-cta">
+        <h2>Ready to Create Your First Merged Hoop Design?</h2>
+        <p>Try the interactive Wreath + Satin Monogram showcase on your iPad, Chromebook, Mac, or PC right now &mdash; zero accounts, zero uploads.</p>
+        <div class="guide-cta-actions">
+          <a href="./index.html?demo=1" class="btn btn-primary">✨ Try Wreath + Monogram Demo</a>
+          <a href="https://santorocapital.gumroad.com/l/stitchhoop-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Get Lifetime Pro ($19)</a>
+        </div>
+      </section>
+    </article>
+  </main>
 
-    <footer class="app-footer" style="margin-top: 60px;">
-      <div class="footer-container">
-        <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Stickstudio</p>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="./index.html" class="footer-link">Studio App</a>
-          <a href="./convert-dst-to-pes-online-free.html" class="footer-link">Guide: Convert DST to PES Free</a>
-          <a href="https://santoro-capital-ug.github.io/stitchhoop/sitemap.xml" class="footer-link">Sitemap</a>
-        </nav>
-      </div>
-    </footer>
-  </div>
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-copy">StitchHoop &copy; 2026 &mdash; Zero-Upload Browser Embroidery Studio for iPad, Chromebook, Mac &amp; PC</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./index.html" class="footer-link">Studio App</a>
+        <a href="./convert-dst-to-pes-online-free.html" class="footer-link">Guide: Convert DST to PES Online Free</a>
+        <a href="./sitemap.xml" class="footer-link">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
