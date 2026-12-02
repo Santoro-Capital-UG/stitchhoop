@@ -7,6 +7,103 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';">
   <title>StitchHoop — Zero-Upload Browser Embroidery Studio for iPad, Chromebook &amp; Desktop</title>
   <meta name="description" content="Merge .PES, .DST &amp; .JEF embroidery files, add real satin lettering, run overlap-safe color sorting, basting box &amp; stitch density heatmap 100% locally in your browser.">
+  <link rel="canonical" href="https://santoro-capital-ug.github.io/stitchhoop/">
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:title" content="StitchHoop — Zero-Upload Browser Embroidery Studio">
+  <meta property="og:description" content="Merge .PES, .DST &amp; .JEF embroidery files, add real satin lettering, run overlap-safe color sorting &amp; convert formats 100% locally on iPad, Chromebook &amp; desktop.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://santoro-capital-ug.github.io/stitchhoop/">
+  <meta property="og:site_name" content="StitchHoop">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="StitchHoop — Zero-Upload Browser Embroidery Studio">
+  <meta name="twitter:description" content="Merge .PES, .DST &amp; .JEF embroidery files, add real satin lettering, run overlap-safe color sorting &amp; convert formats 100% locally on iPad, Chromebook &amp; desktop.">
+
+  <!-- Static Schema.org SoftwareApplication & FAQPage JSON-LD (Zero External Network Calls) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "StitchHoop",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser (iPadOS, ChromeOS, macOS, Windows, Linux, Android)",
+        "url": "https://santoro-capital-ug.github.io/stitchhoop/",
+        "description": "Zero-upload browser-based machine embroidery studio for iPad, Chromebook, and desktop. Merge PES, DST, and JEF files, generate satin lettering, sort thread colors with overlap collision safety, and convert formats 100% locally.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free Tier: 3D stitch viewer, hoop validation, thread analysis and DST/PES/JEF format conversion"
+          },
+          {
+            "@type": "Offer",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "url": "https://santorocapital.gumroad.com/l/stitchhoop-weekend",
+            "description": "Weekend Pass: Full multi-file merge, satin lettering, overlap-safe color sort, and basting box for 72 hours"
+          },
+          {
+            "@type": "Offer",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "url": "https://santorocapital.gumroad.com/l/stitchhoop-lifetime",
+            "description": "Lifetime License: Permanent offline Ed25519 access with all Pro tools and future updates"
+          }
+        ],
+        "featureList": [
+          "100% local processing with strict connect-src 'none' Content Security Policy",
+          "Read and write .PES, .DST, and .JEF machine embroidery formats",
+          "Merge multiple embroidery files with drag-and-drop layer arrangement",
+          "Satin stitch lettering generator with automatic underlay",
+          "Overlap-safe color sorting preserving stitch layering order",
+          "Automatic basting box perimeter stitch generator",
+          "Hoop fit check for standard 4x4, 5x7, 6x10, and 8x12 frames",
+          "Stitch density heatmap and PDF thread chart export"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does StitchHoop upload my embroidery files to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. StitchHoop runs 100% client-side inside your browser. The site enforces a strict Content Security Policy (connect-src 'none') guaranteeing that zero stitch bytes or telemetry ever leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I merge PES, DST, or JEF files on an iPad or Chromebook?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. StitchHoop is fully touch-optimized and works directly in Mobile Safari, Chrome, and Edge on iPadOS, Chromebooks, tablets, and desktop computers without installing any software or app store downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is overlap-safe color sorting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard embroidery color sorters can ruin multi-layer designs by pulling background fills over foreground detail stitches. StitchHoop calculates geometric bounding boxes between blocks and only combines colors when layers do not overlap, preserving physical stitch hierarchy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does offline license activation work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "StitchHoop uses public-key Ed25519 cryptographic signatures. Your license key contains its own signed permission payload, verified directly in your browser without requiring an activation server, network connection, or telemetry ping."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
