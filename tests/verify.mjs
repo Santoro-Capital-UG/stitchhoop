@@ -423,34 +423,66 @@ await test('11. WebCrypto Ed25519 License Gate accepts valid keys & rejects tamp
 // ---------------------------------------------------------------------------
 // 9. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, SEO & Privacy Security Audit
 // ---------------------------------------------------------------------------
-await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & No Private Key Leak', () => {
+await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, OG/SEO/JSON-LD & No Private Key Leak', () => {
   const html = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');
-  const seoHtml = fs.readFileSync(path.join(SITE_DIR, 'merge-pes-dst-jef-ipad-chromebook.html'), 'utf8');
-  const dstToPesHtml = fs.readFileSync(path.join(SITE_DIR, 'convert-dst-to-pes-online-free.html'), 'utf8');
+  const guideFiles = [
+    'pes-file-viewer-ipad-chromebook-free.html',
+    'convert-dst-to-pes-online-free.html',
+    'jef-to-pes-converter-online-free.html',
+    'brother-pe535-se600-4x4-hoop-size-checker.html',
+    'merge-pes-dst-jef-ipad-chromebook.html',
+  ];
+  const allHtmlPages = [['index.html', html]];
+  for (const gf of guideFiles) {
+    allHtmlPages.push([gf, fs.readFileSync(path.join(SITE_DIR, gf), 'utf8')]);
+  }
   const css = fs.readFileSync(path.join(SITE_DIR, 'styles.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(SITE_DIR, 'app.js'), 'utf8');
   const coreJs = fs.readFileSync(path.join(SITE_DIR, 'core.js'), 'utf8');
   const bundleJs = fs.readFileSync(path.join(SITE_DIR, 'samples_bundle.js'), 'utf8');
   const sitemap = fs.readFileSync(path.join(SITE_DIR, 'sitemap.xml'), 'utf8');
   const robots = fs.readFileSync(path.join(SITE_DIR, 'robots.txt'), 'utf8');
+  const llms = fs.readFileSync(path.join(SITE_DIR, 'llms.txt'), 'utf8');
 
-  // Exact Zero-Upload CSP in index.html and SEO landing pages
+  // Rich social share card asset exists and is a genuine PNG
+  const ogCardPath = path.join(SITE_DIR, 'assets', 'og-card.png');
+  assert.equal(fs.existsSync(ogCardPath), true, 'Missing site/assets/og-card.png');
+  const ogBytes = fs.readFileSync(ogCardPath);
+  assert.equal(ogBytes[0], 0x89, 'og-card.png must be a valid PNG');
+  assert.equal(ogBytes.slice(1, 4).toString('ascii'), 'PNG', 'og-card.png header mismatch');
+
+  // Exact Zero-Upload CSP, color-scheme, OpenGraph/Twitter card & valid JSON-LD on EVERY HTML page
   const expectedCsp = `content="default-src 'self' 'unsafe-inline' blob: data:; connect-src 'none';"`;
-  assert.ok(html.includes(expectedCsp), 'index.html missing exact Zero-Upload CSP');
-  assert.ok(seoHtml.includes(expectedCsp), 'merge-pes-dst-jef-ipad-chromebook.html missing exact Zero-Upload CSP');
-  assert.ok(dstToPesHtml.includes(expectedCsp), 'convert-dst-to-pes-online-free.html missing exact Zero-Upload CSP');
+  const expectedOgImg = 'https://santoro-capital-ug.github.io/stitchhoop/assets/og-card.png';
+  for (const [pageName, content] of allHtmlPages) {
+    assert.ok(content.includes(expectedCsp), `${pageName} missing exact Zero-Upload CSP`);
+    assert.ok(content.includes('<meta name="color-scheme" content="light dark">'), `${pageName} missing color-scheme meta`);
+    assert.ok(content.includes(`property="og:image" content="${expectedOgImg}"`), `${pageName} missing og:image`);
+    assert.ok(content.includes('property="og:image:width" content="1280"'), `${pageName} missing og:image:width=1280`);
+    assert.ok(content.includes('property="og:image:height" content="720"'), `${pageName} missing og:image:height=720`);
+    assert.ok(content.includes('name="twitter:card" content="summary_large_image"'), `${pageName} missing twitter:card=summary_large_image`);
+    assert.ok(content.includes(`name="twitter:image" content="${expectedOgImg}"`), `${pageName} missing twitter:image`);
 
-  // Light/Dark system theme + accessible <dialog closedby="any">
-  assert.ok(html.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in index.html');
-  assert.ok(seoHtml.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in SEO page');
-  assert.ok(dstToPesHtml.includes('<meta name="color-scheme" content="light dark">'), 'Missing color-scheme meta in DST-to-PES SEO page');
+    // Validate embedded JSON-LD parses cleanly
+    const ldMatch = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${pageName} missing JSON-LD structured data`);
+    const parsedLd = JSON.parse(ldMatch[1]);
+    assert.ok(Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].length >= 2, `${pageName} JSON-LD must include @graph with >=2 schemas`);
+    if (pageName !== 'index.html') {
+      const types = new Set(parsedLd['@graph'].map((n) => n['@type']));
+      assert.ok(types.has('FAQPage') && types.has('HowTo'), `${pageName} JSON-LD must include FAQPage and HowTo`);
+    }
+  }
+
   assert.ok(css.includes('color-scheme: light dark;'), 'Missing CSS color-scheme: light dark');
   assert.ok(html.includes('<dialog') && html.includes('closedby="any"'), 'Missing accessible <dialog closedby="any">');
 
-  // SEO & robots verification
+  // SEO, sitemap, llms.txt & robots verification (all 6 public URLs)
   assert.ok(sitemap.includes('https://santoro-capital-ug.github.io/stitchhoop/'), 'sitemap missing canonical root URL');
-  assert.ok(sitemap.includes('merge-pes-dst-jef-ipad-chromebook.html'), 'sitemap missing SEO subpage');
-  assert.ok(sitemap.includes('convert-dst-to-pes-online-free.html'), 'sitemap missing convert-dst-to-pes-online-free.html');
+  for (const gf of guideFiles) {
+    assert.ok(sitemap.includes(`https://santoro-capital-ug.github.io/stitchhoop/${gf}`), `sitemap missing ${gf}`);
+    assert.ok(llms.includes(`https://santoro-capital-ug.github.io/stitchhoop/${gf}`), `llms.txt missing ${gf}`);
+  }
   assert.ok(robots.includes('Sitemap: https://santoro-capital-ug.github.io/stitchhoop/sitemap.xml'), 'robots.txt missing sitemap reference');
 
   // Gumroad links configured
@@ -463,13 +495,13 @@ await test('12. Strict Zero-Upload CSP, Zero-CDN, Zero-Fetch, Modern HTML/CSS & 
 
   // Zero fetch(), Zero XMLHttpRequest, Zero WebSockets, Zero external CDNs in shipped site files
   const siteBundle = [
-    ['index.html', html],
-    ['merge-pes-dst-jef-ipad-chromebook.html', seoHtml],
-    ['convert-dst-to-pes-online-free.html', dstToPesHtml],
+    ...allHtmlPages,
     ['styles.css', css],
     ['app.js', appJs],
     ['core.js', coreJs],
     ['samples_bundle.js', bundleJs],
+    ['llms.txt', llms],
+    ['sitemap.xml', sitemap],
   ];
 
   for (const [name, content] of siteBundle) {
