@@ -165,8 +165,8 @@
   <!-- Atelier Editorial Hero Strip -->
   <section class="atelier-hero" aria-label="Studio Overview">
     <div class="hero-content">
-      <h2 class="hero-headline">Combine Designs, Add Raised Satin Monograms &amp; Convert <span class="accent-word">.PES / .DST / .JEF</span> on iPad</h2>
-      <p class="hero-sub">No $1,000 Windows software. 100% on-device machine embroidery studio for Brother, Skitch &amp; Janome makers.</p>
+      <h2 class="hero-headline">Open, Combine &amp; Add Names to <span class="accent-word">Embroidery Files</span> on iPad</h2>
+      <p class="hero-sub">View .PES, .DST &amp; .JEF files right in your browser, add a name or monogram, and save for Brother or Janome &mdash; no $1,000 Windows software.</p>
     </div>
     <div class="hero-artwork" aria-hidden="true">
       <img src="./assets/hero-visual.svg" alt="StitchHoop Artisanal Embroidery Studio Artwork" width="280" height="64" loading="eager">
@@ -176,21 +176,20 @@
   <!-- Quick-Start 1-Click Demo Ribbon -->
   <section class="demo-ribbon" aria-label="Quick start demo designs">
     <div class="demo-ribbon-label">
-      <strong>🧵 1-Click Samples:</strong>
-      <span class="muted">Try a Sample Design:</span>
+      <strong>🧵 Try a 1-Click Sample:</strong>
     </div>
     <div class="demo-buttons" id="demo-buttons-container">
       <button type="button" class="btn btn-demo" data-demo="botanical-heart">
-        <span class="fmt-tag fmt-pes">.PES</span> 🧵 Botanical Heart
+        <span class="fmt-tag fmt-pes">.PES</span> Botanical Heart
       </button>
       <button type="button" class="btn btn-demo" data-demo="varsity-star">
-        <span class="fmt-tag fmt-dst">.DST</span> ⭐ Varsity Star
+        <span class="fmt-tag fmt-dst">.DST</span> Varsity Star
       </button>
       <button type="button" class="btn btn-demo" data-demo="laurel-wreath">
-        <span class="fmt-tag fmt-jef">.JEF</span> 🌿 Laurel Wreath
+        <span class="fmt-tag fmt-jef">.JEF</span> Laurel Wreath
       </button>
       <button type="button" class="btn btn-demo btn-demo-accent" id="btn-demo-combo">
-        ✨ Wreath + Satin Monogram
+        ✨ Wreath + Monogram
       </button>
     </div>
   </section>
@@ -201,22 +200,23 @@
     <aside class="panel panel-left" aria-label="Files and layers">
       <section class="card">
         <div class="card-head">
-          <h2>Import Embroidery Files</h2>
-          <label class="inline-check" title="Keep existing layers when importing new files">
-            <input type="checkbox" id="chk-merge-import" checked>
-            <span>Merge onto canvas</span>
-          </label>
+          <h2>1. Drop Embroidery File <span class="heading-fmt">(.PES / .DST / .JEF)</span></h2>
         </div>
 
         <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop .PES, .DST or .JEF files here or click to browse">
           <input id="file-input" type="file" accept=".pes,.pec,.dst,.jef" multiple hidden>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <strong>Drop .PES, .DST, or .JEF</strong>
-          <span class="muted">Works offline on iPad Files, Chromebook &amp; Desktop</span>
+          <strong>Drop .PES, .DST or .JEF</strong>
+          <span class="muted">Tap to pick from iPad Files, Chromebook or PC</span>
         </div>
+
+        <label class="inline-check dropzone-merge-opt" title="Keep existing layers when importing new files">
+          <input type="checkbox" id="chk-merge-import" checked>
+          <span>Combine with current hoop</span>
+        </label>
       </section>
 
       <section class="card layers-card">
@@ -226,44 +226,49 @@
         </div>
         <ul id="layers-list" class="layers-list" aria-label="Design layers"></ul>
 
-        <!-- Selected Layer Transform Inspector -->
+        <!-- Selected Layer Transform Inspector (Progressive Disclosure) -->
         <div id="layer-transform-box" class="transform-box" hidden>
-          <div class="transform-head">
-            <strong id="selected-layer-title">Selected Layer</strong>
-            <div class="btn-row">
-              <button id="btn-layer-center" type="button" class="btn btn-xs btn-secondary" title="Center in hoop">Center</button>
-              <button id="btn-layer-flipx" type="button" class="btn btn-xs btn-secondary" title="Flip horizontally">Flip H</button>
-              <button id="btn-layer-rot90" type="button" class="btn btn-xs btn-secondary" title="Rotate 90 degrees">90°</button>
-            </div>
-          </div>
+          <details class="advanced-drawer">
+            <summary>Adjust Position, Rotation &amp; Size</summary>
+            <div class="drawer-body">
+              <div class="transform-head">
+                <strong id="selected-layer-title">Selected Layer</strong>
+                <div class="btn-row">
+                  <button id="btn-layer-center" type="button" class="btn btn-xs btn-secondary" title="Center in hoop">Center</button>
+                  <button id="btn-layer-flipx" type="button" class="btn btn-xs btn-secondary" title="Flip horizontally">Flip H</button>
+                  <button id="btn-layer-rot90" type="button" class="btn btn-xs btn-secondary" title="Rotate 90 degrees">90°</button>
+                </div>
+              </div>
 
-          <div class="field-grid-2">
-            <label class="field">
-              <span>X Offset (mm)</span>
-              <input id="inp-layer-x" type="number" step="1" value="0">
-            </label>
-            <label class="field">
-              <span>Y Offset (mm)</span>
-              <input id="inp-layer-y" type="number" step="1" value="0">
-            </label>
-          </div>
+              <div class="field-grid-2">
+                <label class="field">
+                  <span>X Offset (mm)</span>
+                  <input id="inp-layer-x" type="number" step="1" value="0">
+                </label>
+                <label class="field">
+                  <span>Y Offset (mm)</span>
+                  <input id="inp-layer-y" type="number" step="1" value="0">
+                </label>
+              </div>
 
-          <label class="field">
-            <div class="field-row">
-              <span>Rotation</span>
-              <output id="out-layer-rot">0°</output>
-            </div>
-            <input id="inp-layer-rot" type="range" min="-180" max="180" step="1" value="0">
-          </label>
+              <label class="field">
+                <div class="field-row">
+                  <span>Rotation</span>
+                  <output id="out-layer-rot">0°</output>
+                </div>
+                <input id="inp-layer-rot" type="range" min="-180" max="180" step="1" value="0">
+              </label>
 
-          <label class="field" id="safe-scale-field">
-            <div class="field-row">
-              <span>Safe Resize (±20% limit)</span>
-              <output id="out-layer-scale">100%</output>
+              <label class="field" id="safe-scale-field">
+                <div class="field-row">
+                  <span>Safe Resize (±20% limit)</span>
+                  <output id="out-layer-scale">100%</output>
+                </div>
+                <input id="inp-layer-scale" type="range" min="80" max="120" step="1" value="100">
+                <small class="field-hint">Safe 80–120% resize + auto micro-stitch removal (&lt;0.35 mm) to prevent needle breaks.</small>
+              </label>
             </div>
-            <input id="inp-layer-scale" type="range" min="80" max="120" step="1" value="100">
-            <small class="field-hint">Safe 80–120% resize + auto micro-stitch removal (&lt;0.35 mm) to prevent needle breaks.</small>
-          </label>
+          </details>
         </div>
       </section>
     </aside>
@@ -361,15 +366,10 @@
       <section id="pane-satin" class="tab-pane active" role="tabpanel" aria-labelledby="tab-satin">
         <div class="card">
           <div class="card-head">
-            <h2>Raised Satin Lettering</h2>
+            <h2>Add Name or Monogram</h2>
             <span class="pro-tag">PRO EXPORT</span>
           </div>
-          <p class="muted small-copy">Real zigzag satin columns with underlay, pull compensation &amp; auto-split — not thin running lines.</p>
-
-          <div class="maker-presets" role="group" aria-label="1-Click Maker Shortcuts">
-            <button id="btn-preset-monogram" type="button" class="preset-chip" title="Insert Classic 3-Letter Monogram">👑 3-Letter Monogram</button>
-            <button id="btn-preset-arched" type="button" class="preset-chip" title="Insert Arched Wreath Name">🌿 Arched Wreath Name</button>
-          </div>
+          <p class="muted small-copy">Type any name, choose a satin font &amp; thread color, and place it on your hoop.</p>
 
           <label class="field">
             <span>Name / Monogram Text</span>
@@ -377,57 +377,65 @@
           </label>
 
           <label class="field">
-            <span>Satin Embroidery Font (5 Built-In)</span>
+            <span>Font</span>
             <select id="satin-font-select"></select>
           </label>
 
-          <div class="field-grid-2">
-            <label class="field">
-              <div class="field-row"><span>Height</span><output id="out-satin-height">18 mm</output></div>
-              <input id="satin-height" type="range" min="10" max="55" step="1" value="18">
-            </label>
-            <label class="field">
-              <div class="field-row"><span>Density</span><output id="out-satin-density">0.42 mm</output></div>
-              <input id="satin-density" type="range" min="0.34" max="0.56" step="0.02" value="0.42">
-            </label>
+          <div class="field">
+            <label for="satin-color">Thread Color</label>
+            <div class="color-picker-row">
+              <input id="satin-color" type="color" value="#7A2E4D">
+              <span id="satin-color-hex" class="mono-sm">#7A2E4D</span>
+            </div>
+            <div class="quick-swatches" id="satin-swatches" aria-label="Quick thread swatches"></div>
           </div>
-
-          <div class="field-grid-2">
-            <label class="field">
-              <div class="field-row"><span>Pull Comp</span><output id="out-satin-pull">0.20 mm</output></div>
-              <input id="satin-pull" type="range" min="0" max="0.45" step="0.05" value="0.20">
-            </label>
-            <label class="field">
-              <div class="field-row"><span>Arc Curve</span><output id="out-satin-arc">Straight</output></div>
-              <input id="satin-arc" type="range" min="-120" max="120" step="10" value="0">
-            </label>
-          </div>
-
-          <div class="field-grid-2">
-            <label class="field">
-              <span>Underlay</span>
-              <select id="satin-underlay">
-                <option value="auto" selected>Auto Underlay</option>
-                <option value="center">Center Run</option>
-                <option value="edge">Edge Walk</option>
-                <option value="none">None</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Thread Color</span>
-              <div class="color-picker-row">
-                <input id="satin-color" type="color" value="#7A2E4D">
-                <span id="satin-color-hex" class="mono-sm">#7A2E4D</span>
-              </div>
-            </label>
-          </div>
-
-          <div class="quick-swatches" id="satin-swatches" aria-label="Quick thread swatches"></div>
 
           <div class="btn-stack">
-            <button id="btn-add-satin" type="button" class="btn btn-primary">+ Add Satin Text Layer</button>
-            <button id="btn-update-satin" type="button" class="btn btn-secondary" hidden>Update Selected Satin Layer</button>
+            <button id="btn-add-satin" type="button" class="btn btn-primary">+ Add Name / Monogram</button>
+            <button id="btn-update-satin" type="button" class="btn btn-secondary" hidden>Update Selected Name</button>
           </div>
+
+          <details class="advanced-drawer satin-advanced-drawer">
+            <summary>Advanced Stitch Settings (Height, Density, Pull Comp, Underlay)</summary>
+            <div class="drawer-body">
+              <div class="maker-presets" role="group" aria-label="1-Click Maker Shortcuts">
+                <button id="btn-preset-monogram" type="button" class="preset-chip" title="Insert Classic 3-Letter Monogram">👑 3-Letter Monogram</button>
+                <button id="btn-preset-arched" type="button" class="preset-chip" title="Insert Arched Wreath Name">🌿 Arched Wreath Name</button>
+              </div>
+
+              <div class="field-grid-2">
+                <label class="field">
+                  <div class="field-row"><span>Height</span><output id="out-satin-height">18 mm</output></div>
+                  <input id="satin-height" type="range" min="10" max="55" step="1" value="18">
+                </label>
+                <label class="field">
+                  <div class="field-row"><span>Density</span><output id="out-satin-density">0.42 mm</output></div>
+                  <input id="satin-density" type="range" min="0.34" max="0.56" step="0.02" value="0.42">
+                </label>
+              </div>
+
+              <div class="field-grid-2">
+                <label class="field">
+                  <div class="field-row"><span>Pull Comp</span><output id="out-satin-pull">0.20 mm</output></div>
+                  <input id="satin-pull" type="range" min="0" max="0.45" step="0.05" value="0.20">
+                </label>
+                <label class="field">
+                  <div class="field-row"><span>Arc Curve</span><output id="out-satin-arc">Straight</output></div>
+                  <input id="satin-arc" type="range" min="-120" max="120" step="10" value="0">
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Underlay</span>
+                <select id="satin-underlay">
+                  <option value="auto" selected>Auto Underlay</option>
+                  <option value="center">Center Run</option>
+                  <option value="edge">Edge Walk</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+            </div>
+          </details>
         </div>
       </section>
 
