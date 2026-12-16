@@ -2448,6 +2448,19 @@ export async function verifyLicenseKey(licenseKey, publicKeyB64U, nowDate = new 
       return { valid: false, reason: 'Invalid cryptographic signature' };
     }
 
+    // Public test credentials from early releases must not confer paid access.
+    // Match only those exact, signed payloads, never names, prefixes or purchase dates.
+    const retired = [
+      '0c202e464287ec8776decb00868b36c5f1622682eeeb977ccb3b5031b36acf04',
+      '7a2dee19ab089e93ad6bcf2908d53eb48962178e45ceacaeaf6613a39d177a01',
+    ];
+    const fingerprint = new Uint8Array(await globalThis.crypto.subtle.digest(
+      'SHA-256', new TextEncoder().encode(payloadB64)
+    ));
+    if (retired.includes(Array.from(fingerprint, octet => octet.toString(16).padStart(2, '0')).join(''))) {
+      return { valid: false, reason: 'This published test credential cannot activate a purchase. Please use your receipt.', payload: null };
+    }
+
     const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
     if (payload.iss !== 'stitchhoop') {
       return { valid: false, reason: 'License issuer mismatch' };

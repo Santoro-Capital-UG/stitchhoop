@@ -4,6 +4,7 @@
  * Runs 100% locally in Node.js (zero external test frameworks required).
  */
 
+import {temporaryLicenses} from './temporary-licenses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -379,35 +380,36 @@ await test('10. Zero-Dep Printable PDF Thread Chart produces valid PDF-1.4 binar
 // 8. Offline WebCrypto Ed25519 License Gate (Accept & Reject)
 // ---------------------------------------------------------------------------
 await test('11. WebCrypto Ed25519 License Gate accepts valid keys & rejects tampered/expired/invalid keys', async () => {
-  const sampleLifetimeKey = 'SHPRO-eyJleHAiOm51bGwsImlhdCI6IjIwMjYtMTItMDEiLCJpc3MiOiJzdGl0Y2hob29wIiwicCI6ImxpZmV0aW1lIiwic3ViIjoiaW52ZXN0b3ItZGVtby0wMSJ9.9M8bHXxZiaxtdrFdeIrxoinZgq3YK4x5PM6wn6LxmFowRF9FK0qXcGeFnjMEwJbp7B-Kuo4x6I5YiBMH6205Bg';
-  const sampleWeekendKey = 'SHPRO-eyJleHAiOiIyMDI2LTEyLTA4IiwiaWF0IjoiMjAyNi0xMi0wMSIsImlzcyI6InN0aXRjaGhvb3AiLCJwIjoid2Vla2VuZCIsInN1YiI6ImRlbW8td2Vla2VuZC1wYXNzIn0.Eqwbl-HLJ2eAe4S4qUb07GwkSylYTRxbjNYL-uv3frjH8T_817Lzp1knLn__o5nuUxmADbDlmz0KYs8jQXuKAQ';
-
+  const tmp=temporaryLicenses();
+  const sampleLifetimeKey=tmp.fixture('SHPRO',{iss:'stitchhoop',p:'lifetime',iat:'2026-12-01',exp:null,sub:'fixture'});
+  const sampleWeekendKey=tmp.fixture('SHPRO',{iss:'stitchhoop',p:'weekend',iat:'2026-12-01',exp:'2026-12-08',sub:'fixture'});
+  assert.equal((await verifyLicenseKey(sampleLifetimeKey,LICENSE_PUBLIC_KEY_B64U)).valid,false);
   // ACCEPT: Lifetime Key
-  const okLife = await verifyLicenseKey(sampleLifetimeKey, LICENSE_PUBLIC_KEY_B64U, new Date('2026-12-01T12:00:00Z'));
+  const okLife = await verifyLicenseKey(sampleLifetimeKey, tmp.rawUrl, new Date('2026-12-01T12:00:00Z'));
   assert.equal(okLife.valid, true, `Valid lifetime key rejected: ${okLife.reason}`);
   assert.equal(okLife.plan, 'lifetime');
   assert.equal(okLife.exp, null);
 
   // ACCEPT: Weekend Pass within validity window
-  const okWeekend = await verifyLicenseKey(sampleWeekendKey, LICENSE_PUBLIC_KEY_B64U, new Date('2026-12-04T12:00:00Z'));
+  const okWeekend = await verifyLicenseKey(sampleWeekendKey, tmp.rawUrl, new Date('2026-12-04T12:00:00Z'));
   assert.equal(okWeekend.valid, true, `Valid weekend key rejected: ${okWeekend.reason}`);
   assert.equal(okWeekend.plan, 'weekend');
 
   // REJECT: Expired Weekend Pass
-  const expWeekend = await verifyLicenseKey(sampleWeekendKey, LICENSE_PUBLIC_KEY_B64U, new Date('2026-12-20T12:00:00Z'));
+  const expWeekend = await verifyLicenseKey(sampleWeekendKey, tmp.rawUrl, new Date('2026-12-20T12:00:00Z'));
   assert.equal(expWeekend.valid, false, 'Expired weekend key must be rejected');
 
   // REJECT: Tampered Payload (attempting to upgrade weekend -> lifetime without re-signing)
   const [, sigPart] = sampleWeekendKey.slice('SHPRO-'.length).split('.');
   const forgedPayload = Buffer.from(JSON.stringify({ exp: null, iat: '2026-12-01', iss: 'stitchhoop', p: 'lifetime', sub: 'hacker' })).toString('base64url');
   const forgedKey = `SHPRO-${forgedPayload}.${sigPart}`;
-  const rejForged = await verifyLicenseKey(forgedKey, LICENSE_PUBLIC_KEY_B64U);
+  const rejForged = await verifyLicenseKey(forgedKey, tmp.rawUrl);
   assert.equal(rejForged.valid, false, 'Forged payload must be rejected by Ed25519');
 
   // REJECT: Bit-flipped signature
   const flippedChar = sigPart[0] === 'A' ? 'B' : 'A';
   const badSigKey = `${sampleLifetimeKey.split('.')[0]}.${flippedChar}${sigPart.slice(1)}`;
-  const rejSig = await verifyLicenseKey(badSigKey, LICENSE_PUBLIC_KEY_B64U);
+  const rejSig = await verifyLicenseKey(badSigKey, tmp.rawUrl);
   assert.equal(rejSig.valid, false, 'Corrupted signature must be rejected');
 
   // REJECT: Wrong public key
@@ -416,7 +418,7 @@ await test('11. WebCrypto Ed25519 License Gate accepts valid keys & rejects tamp
   assert.equal(rejPub.valid, false, 'Wrong public key must fail verification');
 
   // REJECT: Garbage / missing prefix
-  const rejGarbage = await verifyLicenseKey('INVALID-KEY-1234', LICENSE_PUBLIC_KEY_B64U);
+  const rejGarbage = await verifyLicenseKey('INVALID-KEY-1234', tmp.rawUrl);
   assert.equal(rejGarbage.valid, false);
 });
 
