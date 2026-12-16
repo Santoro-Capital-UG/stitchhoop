@@ -1159,7 +1159,7 @@ export function getDesignStats(design) {
 }
 
 // ============================================================================
-// 4. Safe ±20% Resizer, Micro-Stitch Filter & Multi-Layer Scene Merger
+// 4. ±20% resizer, Micro-Stitch Filter & Multi-Layer Scene Merger
 // ============================================================================
 
 export function filterMicroStitches(stitches, minDistUnits = 3.5) {
@@ -2046,8 +2046,8 @@ export function addBastingBox(design, options = {}) {
 export function analyzeDensityHeatmap(design, options = {}) {
   const {
     cellSizeMm = 2.0,
-    warnDensity = 3.6,   // Safe up to 3.6 st/mm² for standard 40wt embroidery thread
-    dangerDensity = 4.5, // >= 18 needle penetrations in 2x2mm (needle-break / birdnest zone)
+    warnDensity = 3.6,   // Illustrative visualization threshold
+    dangerDensity = 4.5, // >= 18 counted penetrations in the sampled cell
   } = options;
 
   const cellUnits = cellSizeMm * 10;
@@ -2118,8 +2118,8 @@ export function analyzeDensityHeatmap(design, options = {}) {
   const summary = riskLevel === 'danger'
     ? `High density alert: ${dangerCellCount} danger zone(s) (${maxDensity.toFixed(1)} st/mm²). Avoid shrinking further or overlapping fills.`
     : riskLevel === 'caution'
-      ? `Moderate density: ${warnCellCount} dense spot(s) (peak ${maxDensity.toFixed(1)} st/mm²). Use medium cutaway stabilizer.`
-      : `Safe stitch density (peak ${maxDensity.toFixed(1)} st/mm²). Ready to stitch cleanly.`;
+      ? `Moderate density: ${warnCellCount} dense spot(s) (peak ${maxDensity.toFixed(1)} st/mm²). Inspect the highlighted regions and test a sample.`
+      : `Lower density (peak ${maxDensity.toFixed(1)} st/mm²). Check the file against your machine and test a sample.`;
 
   return {
     cellSizeMm,
@@ -2140,6 +2140,7 @@ export function analyzeDensityHeatmap(design, options = {}) {
 
 function pdfEscape(str) {
   return String(str || '')
+    .replace(/×/g, 'x').replace(/[–—]/g, '-')
     .replace(/[^\x20-\x7E]/g, ' ')
     .replace(/\\/g, '\\\\')
     .replace(/\(/g, '\\(')
@@ -2189,8 +2190,8 @@ export function generateThreadChartPDF(design, options = {}) {
     ['Est. Thread:', `${stats.threadMeters.toFixed(1)} m (top + bobbin)`],
     ['Est. Time:', `~${stats.estimatedMinutes} min (at 650 SPM)`],
     ['Selected Hoop:', `${hoop.label}`],
-    ['Hoop Fit:', stats.fitsHoops[hoopId] ? 'FITS CLEANLY' : 'EXCEEDS SELECTED HOOP'],
-    ['Density Check:', `${density.riskLevel.toUpperCase()} (max ${density.maxDensity.toFixed(1)} st/mm2)`],
+    ['Hoop Fit:', stats.fitsHoops[hoopId] ? 'WITHIN PREVIEW' : 'EXCEEDS SELECTED HOOP'],
+    ['Density preview:', `${density.riskLevel === "safe" ? "LOW" : density.riskLevel === "caution" ? "MEDIUM" : "HIGH"} (max ${density.maxDensity.toFixed(1)} st/mm2)`],
   ];
   let sy = 672;
   for (const [k, v] of specRows) {

@@ -366,6 +366,8 @@ await test('10. Zero-Dep Printable PDF Thread Chart produces valid PDF-1.4 binar
   assert.ok(pdfText.includes('/Type /Catalog'), 'Missing PDF Catalog');
   assert.ok(pdfText.includes('/BaseFont /Helvetica-Bold'), 'Missing Helvetica-Bold font');
   assert.ok(pdfText.includes('Botanical Heart Test'), 'Missing design title in PDF');
+  assert.ok(pdfText.includes('4x4"') && pdfText.includes('100x100 mm'), 'Missing hoop size in PDF');
+  assert.doesNotMatch(pdfText, /FITS CLEANLY|Density Check:|READY TO STITCH/);
   assert.ok(pdfText.includes('Bro #'), 'Missing Brother thread code equivalents');
   assert.ok(pdfText.includes('Jan #'), 'Missing Janome thread code equivalents');
 

@@ -296,7 +296,7 @@ function projectUsesProFeatures() {
   if (state.colorSortApplied) return { pro: true, reason: 'Overlap-Safe Color Sort' };
   if (state.trimJumpsApplied) return { pro: true, reason: 'Jump-Stitch Trimmer' };
   if (state.layers.some((l) => Math.abs((l.scale ?? 1) - 1) > 0.005 || Math.abs(l.rotationDeg || 0) > 0.5 || l.flipX)) {
-    return { pro: true, reason: 'Safe Resize / Transform' };
+    return { pro: true, reason: 'Resize or transform' };
   }
   return { pro: false, reason: 'Pure Format Conversion (.PES ↔ .DST ↔ .JEF)' };
 }
@@ -324,7 +324,7 @@ function updateExportTierBanner() {
   if (!usage.pro) {
     el.exportTierPill.textContent = 'FREE CONVERTER';
     el.exportTierPill.className = 'free-tag';
-    el.exportTierNote.textContent = 'Single-file format conversion (.PES ↔ .DST ↔ .JEF) is 100% Free forever.';
+    el.exportTierNote.textContent = 'Single-file format conversion (.PES ↔ .DST ↔ .JEF) is free.';
   } else if (state.license.valid) {
     el.exportTierPill.textContent = 'PRO UNLOCKED';
     el.exportTierPill.className = 'free-tag';
@@ -603,7 +603,7 @@ function syncUI() {
   // Density badge & panel
   if (density && stats) {
     const cls = density.riskLevel === 'danger' ? 'badge-danger' : (density.riskLevel === 'caution' ? 'badge-warn' : 'badge-safe');
-    const lbl = density.riskLevel === 'danger' ? 'Density: High Risk!' : (density.riskLevel === 'caution' ? 'Density: Caution' : 'Density: Safe ✓');
+    const lbl = density.riskLevel === 'danger' ? 'Density: High' : (density.riskLevel === 'caution' ? 'Density: Medium' : 'Density: Low ✓');
     el.statDensityBadge.textContent = lbl;
     el.statDensityBadge.className = `status-badge ${cls}`;
     el.densityDetailText.textContent = density.summary;
@@ -611,7 +611,7 @@ function syncUI() {
     el.densWarn.textContent = `${density.warnCellCount} cells`;
     el.densDanger.textContent = `${density.dangerCellCount} cells`;
   } else {
-    el.statDensityBadge.textContent = 'Density: Safe';
+    el.statDensityBadge.textContent = 'Density: Low';
     el.statDensityBadge.className = 'status-badge badge-neutral';
     el.densityDetailText.textContent = 'Load a design to inspect needle-penetration density.';
     el.densPeak.textContent = '0.0 st/mm²';
@@ -672,7 +672,7 @@ function syncUI() {
     el.colorSortReport.hidden = false;
     el.colorSortReport.textContent =
       `Saved ${r.stopsSaved} color stop(s) (${r.beforeStops} → ${r.afterStops}). ` +
-      `Overlap safety verified ✓` +
+      `Overlap order checked` +
       (r.blockedOverlapMerges > 0 ? ` (${r.blockedOverlapMerges} overlapping block(s) kept separate to protect layer order)` : '');
   } else {
     el.colorSortReport.hidden = true;
@@ -2018,7 +2018,7 @@ function initApp() {
     state.colorSortApplied = true;
     recompileScene({ resetPlayback: false });
     if (state.lastColorSortReport) {
-      showToast(`Color Sort saved ${state.lastColorSortReport.stopsSaved} thread stop(s) with overlap safety verified ✓`);
+      showToast(`Color Sort saved ${state.lastColorSortReport.stopsSaved} thread stop(s) with overlap order checked`);
     }
   });
 
